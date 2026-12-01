@@ -154,14 +154,28 @@ export function TiltStage({ images, accent, modelSlot }: TiltStageProps) {
               className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] [transform-style:preserve-3d] will-change-transform"
               style={{ background: image.cutout ? "#ffffff" : "#0d0d0d" }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- static
-                  public asset; next/image runs unoptimized site-wide anyway */}
-              <img
-                src={image.src}
-                alt={image.alt}
-                draggable={false}
-                className={`absolute inset-0 h-full w-full ${image.cutout ? "object-contain p-6 sm:p-10" : "object-cover"}`}
-              />
+              {image.video ? (
+                <video
+                  key={image.video}
+                  src={image.video}
+                  poster={image.src}
+                  aria-label={image.alt}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  disablePictureInPicture
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- static public asset; next/image runs unoptimized site-wide anyway
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  draggable={false}
+                  className={`absolute inset-0 h-full w-full ${image.cutout ? "object-contain p-6 sm:p-10" : "object-cover"}`}
+                />
+              )}
               <div ref={glareRef} aria-hidden="true" className="pointer-events-none absolute inset-0 mix-blend-soft-light" />
             </div>
           </div>

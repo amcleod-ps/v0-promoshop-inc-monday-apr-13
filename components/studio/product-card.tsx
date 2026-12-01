@@ -6,6 +6,7 @@ import { SafeImage } from "@/components/safe-image"
 import { withMinImageWidth } from "@/lib/image-resolution"
 import { useLocale } from "@/lib/locale-context"
 import { isCanadianSourced } from "@/lib/canadian-sourced"
+import { productPricingSource } from "@/lib/pricing/source"
 import { MapleLeaf } from "@/components/maple-leaf"
 
 interface ProductCardProps {
@@ -25,8 +26,10 @@ function ProductCardBase({ product, onClick, tone = "light", presentation = "pla
   const onDark = tone === "dark"
   const inCatalog = presentation === "catalog"
   const { locale } = useLocale()
-  // Canadian site: Canadian-sourced products carry a maple leaf, top-left.
+  // Canadian site: Canadian-sourced products carry a maple leaf and
+  // US-sourced products (the approved U.S. price list) a US flag, top-left.
   const showLeaf = locale === "CAN" && isCanadianSourced(product)
+  const showUsFlag = locale === "CAN" && !showLeaf && productPricingSource(product) === "USA"
   const [hoverColourName, setHoverColourName] = useState<string | null>(null)
   const [focusColourName, setFocusColourName] = useState<string | null>(null)
   const previewColour = product.colours.find((colour) => colour.name === (hoverColourName ?? focusColourName))
@@ -86,6 +89,12 @@ function ProductCardBase({ product, onClick, tone = "light", presentation = "pla
         {showLeaf && (
           <span className="absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm">
             <MapleLeaf className="h-5 w-5" label="Canadian sourced" />
+          </span>
+        )}
+        {showUsFlag && (
+          <span className="absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static icon */}
+            <img src="/icons/us-flag.png" alt="US sourced" className="h-3.5 w-5 rounded-[2px] object-cover" draggable={false} />
           </span>
         )}
         {/* Extremely light overlay for a studio-clean look */}

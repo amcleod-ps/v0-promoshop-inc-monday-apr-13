@@ -8,6 +8,9 @@ export interface CaseStudyImage {
   /** Product cut-outs on transparent/white backgrounds sit on a light
    *  plinth; full-bleed photography fills the frame. */
   cutout?: boolean
+  /** Optional looping silent video shown in place of the image; `src` is
+   *  then its poster frame (also used as the thumbnail). */
+  video?: string
 }
 
 export interface CaseStudyStat {
@@ -38,16 +41,19 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "maserati",
     client: "Maserati",
-    title: "Custom Clothing",
-    category: "Custom apparel",
+    title: "Fully Custom Retail Apparel",
+    category: "Custom Apparel",
     accent: "#1f3a6e",
     images: [
-      { src: "/case-studies/maserati-apparel.webp", alt: "Twelve Maserati-branded apparel pieces: tees, polos, hoodies and jackets", cutout: true },
+      {
+        src: "/case-studies/maserati-apparel-poster.jpg",
+        video: "/case-studies/maserati-apparel.mp4",
+        alt: "Video of the custom Maserati apparel line: tees, hoodies and quarter-zips with the trident logo",
+      },
       { src: "/case-studies/maserati-techpack.webp", alt: "Technical design sketch for the Maserati polo with trim and embroidery callouts", cutout: true },
     ],
-    challenge: "Add premium apparel to Maserati's corporate dealer store.",
-    idea: "A retail-inspired line that feels as premium as the cars, designed from first sketch to finished garment.",
-    result: "12 unique pieces, custom designed and produced end to end.",
+    challenge: "Maserati's corporate dealer store needed apparel that matched the brand. It had to feel premium, not promotional.",
+    idea: "We built a fully custom clothing line from the ground up, with custom fits, fabrics and colourways. Every piece was finished with custom woven neck labels, printed care tags, branded hang tags and packaging. It's every detail you'd expect from a retail label, built for Maserati.",
     stats: [{ value: "12", label: "custom apparel pieces" }],
   },
   {
