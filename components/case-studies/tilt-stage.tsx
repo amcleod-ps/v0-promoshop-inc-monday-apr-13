@@ -151,7 +151,8 @@ export function TiltStage({ images, accent, modelSlot }: TiltStageProps) {
           <div className="case-float [perspective:1400px]">
             <div
               ref={cardRef}
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] [transform-style:preserve-3d] will-change-transform"
+              // Videos are 16:9: give them a matching frame so nothing is cropped.
+              className={`relative ${image.video ? "aspect-video" : "aspect-[4/3]"} w-full overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] [transform-style:preserve-3d] will-change-transform`}
               style={{ background: image.cutout ? "#ffffff" : "#0d0d0d" }}
             >
               {image.video ? (

@@ -55,7 +55,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         video: "/case-studies/maserati-apparel.mp4",
         alt: "Video of the custom Maserati apparel line: tees, hoodies and quarter-zips with the trident logo",
       },
-      { src: "/case-studies/maserati-techpack.webp", alt: "Technical design sketch for the Maserati polo with trim and embroidery callouts", cutout: true },
     ],
     challenge: "Maserati's corporate dealer store needed apparel that matched the brand. It had to feel premium, not promotional.",
     idea: "We built a fully custom clothing line from the ground up, with custom fits, fabrics and colourways. Every piece was finished with custom woven neck labels, printed care tags, branded hang tags and packaging. It's every detail you'd expect from a retail label, built for Maserati.",
@@ -73,10 +72,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         video: "/case-studies/custom-sneakers.mp4",
         alt: "Video of custom branded sneakers: printed Vans slip-ons and a custom Nike Air Force 1",
       },
-      { src: "/case-studies/pbr-vans.webp", alt: "Custom white slip-on Vans covered in a blue Pabst Blue Ribbon print", cutout: true },
-      { src: "/case-studies/pbr-vans-box.webp", alt: "The custom PBR Vans shown with their Vans shoebox", cutout: true },
     ],
-    model: { src: "/case-studies/models/pbr-vans.glb", alt: "3D model of the custom Pabst Blue Ribbon Vans slip-on", orbit: "-15deg 72deg" },
     body: [
       "Nobody throws away a great pair of sneakers. They wear them, show them off, and get asked where they got them. That's exactly why custom footwear is one of the most powerful branded items out there.",
       "We take retail favorites from Nike, Adidas, New Balance, Converse, Vans, Jordan and more, and make them completely yours. Custom colors, logos, artwork and details, built on shoes people already love.",
@@ -90,10 +86,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Dealer promotion",
     accent: "#1d5fd6",
     images: [
-      { src: "/case-studies/mopar-fridge.webp", alt: "Blue Mopar-branded toolbox-style mini fridge with the door open", cutout: true },
-      { src: "/case-studies/mopar-bbq-tools.webp", alt: "Mopar wrench-handled BBQ spatula, tongs and basting brush", cutout: true },
+      {
+        src: "/case-studies/mopar-poster.jpg",
+        video: "/case-studies/mopar.mp4",
+        alt: "Video of the custom Mopar toolbox fridge, stocked with drinks, with the Mopar BBQ tool set",
+      },
     ],
-    model: { src: "/case-studies/models/mopar-fridge.glb", alt: "3D model of the Mopar toolbox fridge", orbit: "25deg 78deg" },
     challenge: "Bring more customers into Mopar Canada dealerships for summer servicing.",
     idea: "“The experts for your vehicle. The tools for your summer.” Custom BBQ sets, plus a raffle for a limited-edition toolbox fridge.",
     result: "Mopar's biggest promotion of the year.",
@@ -110,7 +108,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Launch kit",
     accent: "#8a1f24",
     images: [
-      { src: "/case-studies/versailles-mailer.webp", alt: "Versailles keepsake box with saber USB, leather journal, wax seal stamp and sealed envelope" },
+      {
+        src: "/case-studies/versailles-poster.jpg",
+        video: "/case-studies/versailles.mp4",
+        alt: "Video of the Versailles keepsake box opening to reveal the sealed envelope, saber USB, journal and wax stamp",
+      },
     ],
     challenge: "Launch BBC's Versailles in the US with a pre-launch kit for media buyers.",
     idea: "A 3D mailer with the feel of the French royal court: a sublimated leather-and-wood keepsake box sealed with the King's crown.",
@@ -123,7 +125,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Customer gift",
     accent: "#0f8a3c",
     images: [
-      { src: "/case-studies/perrier-tray.webp", alt: "Acrylic Perrier street-art tray with matching coasters and four etched glasses" },
+      {
+        src: "/case-studies/perrier-poster.jpg",
+        video: "/case-studies/perrier.mp4",
+        alt: "Video of the Perrier street-art acrylic tray, etched glasses and matching coasters",
+      },
     ],
     challenge: "Celebrate Perrier's limited-edition street-art packaging with a gift for top customers.",
     idea: "Working with a Nestlé agency, a clean, colourful acrylic tray, matching coasters and four etched glasses.",
@@ -139,9 +145,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Press mailer",
     accent: "#e8b400",
     images: [
-      { src: "/case-studies/natgeo-finny-pack.webp", alt: "Shark-shaped Sharkfest fanny pack with press box, shark book, bamboo USB and fish-themed snacks" },
+      {
+        src: "/case-studies/natgeo-sharkfest-poster.jpg",
+        video: "/case-studies/natgeo-sharkfest.mp4",
+        alt: "Video of the Sharkfest press box opening to reveal the shark finny pack, Shark book and fish snacks",
+      },
     ],
-    model: { src: "/case-studies/models/natgeo-finny-pack.glb", alt: "3D model of the shark-shaped Sharkfest ‘finny’ pack", orbit: "-10deg 75deg" },
     challenge: "Make the annual SHARKFEST press mailer feel new again.",
     idea: "Fanny packs are back, so we made a shark-shaped ‘finny’ pack, loaded with press materials, a bamboo USB and fish-themed snacks.",
     stats: [{ value: "350", label: "writers, bloggers & critics" }],
