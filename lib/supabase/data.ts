@@ -2,6 +2,7 @@ import { cache } from "react"
 import { createClient } from "./server"
 import { withCacheBust } from "@/lib/cache-bust"
 import { isSafeLinkTarget } from "@/lib/url-safety"
+import { STAGED_BRANDS, type StagedBrand } from "@/lib/seed-data/canadian-additions"
 
 export interface SupabaseBrand {
   id: string
@@ -94,6 +95,25 @@ export const getHeroSlides = cache(async (): Promise<SupabaseHeroSlide[] | null>
  * Returns the active brands, or `null` when Supabase is unreachable (use
  * the static seed). An empty array is a real "no active brands" state.
  */
+// Branch-only brands (lib/seed-data/canadian-additions.ts) shaped like rows.
+// A database row with the same slug always wins.
+function stagedBrandRow(b: StagedBrand, sortOrder: number): SupabaseBrand {
+  return {
+    id: `staged-${b.slug}`,
+    name: b.name,
+    slug: b.slug,
+    logo_url: null,
+    website_url: null,
+    description: b.description,
+    categories: b.categories,
+    featured: false,
+    is_active: true,
+    sort_order: sortOrder,
+    created_at: "2026-12-02T00:00:00.000Z",
+    updated_at: "2026-12-02T00:00:00.000Z",
+  }
+}
+
 export const getSupabaseBrands = cache(async (): Promise<SupabaseBrand[] | null> => {
   const supabase = await maybeClient()
   if (!supabase) return null
@@ -105,7 +125,12 @@ export const getSupabaseBrands = cache(async (): Promise<SupabaseBrand[] | null>
 
   if (error || !data) return null
 
-  return data.map((row) => ({
+  const liveSlugs = new Set(data.map((row) => row.slug))
+  const staged = STAGED_BRANDS.filter((b) => !liveSlugs.has(b.slug)).map((b, i) =>
+    stagedBrandRow(b, 100000 + i),
+  )
+
+  return [...data.map((row) => ({
     ...row,
     logo_url: bustedUrl(row.logo_url, row.updated_at),
     // website_url is the last stored *_url that isn't yet rendered into an
@@ -113,7 +138,7 @@ export const getSupabaseBrands = cache(async (): Promise<SupabaseBrand[] | null>
     // `javascript:`/`//evil.com` value becomes clickable XSS / open redirect.
     // Sanitize on read now so that future renderer can't reintroduce the hole.
     website_url: isSafeLinkTarget(row.website_url) ? row.website_url : null,
-  }))
+  })), ...staged]
 })
 
 // Single-brand live lookup for /brands/[slug]. The two failure modes need
@@ -140,7 +165,10 @@ export const getSupabaseBrandBySlug = cache(async (slug: string): Promise<Supaba
     .maybeSingle()
 
   if (error) return { ok: false }
-  if (!data) return { ok: true, brand: null }
+  if (!data) {
+    const staged = STAGED_BRANDS.find((b) => b.slug === slug)
+    return { ok: true, brand: staged ? stagedBrandRow(staged, 100000) : null }
+  }
 
   return {
     ok: true,

@@ -2,6 +2,7 @@ import { cache } from "react"
 import { createClient } from "./server"
 import { withCacheBust } from "@/lib/cache-bust"
 import { normalizeTagList } from "@/lib/tags"
+import { STAGED_PRODUCTS } from "@/lib/seed-data/canadian-additions"
 
 export interface ProductColour {
   name: string
@@ -136,7 +137,7 @@ export const getAllProducts = cache(async (): Promise<Product[] | null> => {
     ),
   )
 
-  return (productRows as ProductRow[]).map((p) => {
+  const liveProducts: Product[] = (productRows as ProductRow[]).map((p) => {
     const productLevelImages = (p.product_images || [])
       .filter((img) => img.colour_id === null)
       .sort((a, b) => a.sort_order - b.sort_order)
@@ -173,4 +174,9 @@ export const getAllProducts = cache(async (): Promise<Product[] | null> => {
       tags: tagsBySku.get(p.sku) ?? [],
     }
   })
+
+  // Branch-only Canadian additions (lib/seed-data/canadian-additions.ts). A
+  // database row with the same SKU always wins.
+  const liveSkus = new Set(liveProducts.map((p) => p.sku))
+  return [...liveProducts, ...STAGED_PRODUCTS.filter((p) => !liveSkus.has(p.sku))]
 })

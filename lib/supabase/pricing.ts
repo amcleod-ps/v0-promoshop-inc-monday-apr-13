@@ -1,4 +1,5 @@
 import { isTieredPricingEnabled } from "@/lib/pricing/feature"
+import { STAGED_PRICE_TIERS, STAGED_PRODUCTS } from "@/lib/seed-data/canadian-additions"
 import { normalizeUnitPriceUsd } from "@/lib/pricing/money"
 import type {
   PriceTier,
@@ -145,6 +146,19 @@ async function readTiers(
 }
 
 /**
+ * Adds the branch-only Canadian prices (lib/seed-data/canadian-additions.ts)
+ * for requested SKUs that have no database tiers. Database tiers always win.
+ */
+function withStagedTiers(tiers: PricingTierMap, requestedSkus: readonly string[]): PricingTierMap {
+  const merged: Record<string, readonly PriceTier[]> = { ...tiers }
+  for (const sku of requestedSkus) {
+    const staged = STAGED_PRICE_TIERS[sku]
+    if (staged && !(merged[sku]?.length)) merged[sku] = staged
+  }
+  return merged
+}
+
+/**
  * Reads pricing separately from the product catalogue so a disabled feature
  * or missing 0012 migration cannot collapse existing catalogue routes.
  *
@@ -174,7 +188,8 @@ export async function getPriceTiersBySku(
   if (gates === "unavailable") return null
   if (gates === "closed") return {}
 
-  return readTiers(supabase, requestedSkus)
+  const tiers = await readTiers(supabase, requestedSkus)
+  return tiers === null ? null : withStagedTiers(tiers, requestedSkus)
 }
 
 /**
@@ -214,7 +229,7 @@ export async function getCustomerPricingBySku(
 
   // React Server Components require a plain object at the client boundary.
   // Keep the null-prototype map inside the server-side pricing reader.
-  return { enabled: true, tiersBySku: { ...tiersBySku } }
+  return { enabled: true, tiersBySku: { ...withStagedTiers(tiersBySku, requestedSkus) } }
 }
 
 export type QuotePricingContext =
@@ -285,8 +300,17 @@ export async function loadQuotePricingContext(
     })
   }
 
+  // Branch-only Canadian products are not in the database; price them from
+  // their staged facts so their quotes carry a snapshot like any other.
+  for (const sku of requestedSkus) {
+    const staged = STAGED_PRODUCTS.find((p) => p.sku === sku)
+    if (staged && !products.has(sku)) {
+      products.set(sku, { sku, name: staged.name, minimumQuantity: staged.minQty, isActive: true })
+    }
+  }
+
   const tiers = await readTiers(supabase, requestedSkus)
   if (tiers === null) return { status: "unavailable" }
 
-  return { status: "ready", products, tiers }
+  return { status: "ready", products, tiers: withStagedTiers(tiers, requestedSkus) }
 }
