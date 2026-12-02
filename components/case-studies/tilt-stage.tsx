@@ -28,7 +28,7 @@ export function TiltStage({ images, accent, modelSlot }: TiltStageProps) {
   const flip = useRef({ offset: 0 })
   const reduced = useRef(false)
   const [index, setIndex] = useState(0)
-  const [mode, setMode] = useState<"photo" | "3d">(modelSlot ? "3d" : "photo")
+  const [mode, setMode] = useState<"photo" | "3d">(modelSlot && !images[0]?.video ? "3d" : "photo")
   const [hinted, setHinted] = useState(false)
 
   useEffect(() => {

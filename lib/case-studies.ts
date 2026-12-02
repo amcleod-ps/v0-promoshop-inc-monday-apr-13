@@ -30,9 +30,14 @@ export interface CaseStudy {
    *  Generated with Higgsfield (Multi-Image to 3D) from the deck photos;
    *  textures re-encoded to 1024px JPEG to keep each file around 2 MB. */
   model?: { src: string; alt: string; /** Starting camera angle, e.g. "20deg 75deg". */ orbit?: string }
-  challenge: string
-  idea: string
+  /** Challenge / idea / result beats; a study can use `body` instead. */
+  challenge?: string
+  idea?: string
   result?: string
+  /** Free-form paragraphs shown in place of the beats. */
+  body?: string[]
+  /** Bold closing line shown under `body`. */
+  closer?: string
   stats?: CaseStudyStat[]
   inside?: string[]
 }
@@ -57,23 +62,26 @@ export const CASE_STUDIES: CaseStudy[] = [
     stats: [{ value: "12", label: "custom apparel pieces" }],
   },
   {
-    slug: "pabst-blue-ribbon",
-    client: "Pabst Blue Ribbon",
-    title: "Custom Vans Shoes",
-    category: "Contest prize",
+    slug: "custom-sneakers",
+    client: "Custom Sneakers",
+    title: "Your Brand. Their Kicks.",
+    category: "Custom Footwear",
     accent: "#1f4fbf",
     images: [
+      {
+        src: "/case-studies/custom-sneakers-poster.jpg",
+        video: "/case-studies/custom-sneakers.mp4",
+        alt: "Video of custom branded sneakers: printed Vans slip-ons and a custom Nike Air Force 1",
+      },
       { src: "/case-studies/pbr-vans.webp", alt: "Custom white slip-on Vans covered in a blue Pabst Blue Ribbon print", cutout: true },
       { src: "/case-studies/pbr-vans-box.webp", alt: "The custom PBR Vans shown with their Vans shoebox", cutout: true },
     ],
     model: { src: "/case-studies/models/pbr-vans.glb", alt: "3D model of the custom Pabst Blue Ribbon Vans slip-on", orbit: "-15deg 72deg" },
-    challenge: "PBR Canada asked a dozen distributors for a Back to School contest prize for its 20-packs.",
-    idea: "Skip the usual. We pitched one-of-a-kind, fully custom PBR Vans.",
-    result: "We won the RFQ. A dozen design rounds later, 230 pairs went on 20-pack cases across Canada.",
-    stats: [
-      { value: "230", label: "pairs produced" },
-      { value: "12", label: "design concepts" },
+    body: [
+      "Nobody throws away a great pair of sneakers. They wear them, show them off, and get asked where they got them. That's exactly why custom footwear is one of the most powerful branded items out there.",
+      "We take retail favorites from Nike, Adidas, New Balance, Converse, Vans, Jordan and more, and make them completely yours. Custom colors, logos, artwork and details, built on shoes people already love.",
     ],
+    closer: "Any brand. Any design. Let's build your pair.",
   },
   {
     slug: "mopar",

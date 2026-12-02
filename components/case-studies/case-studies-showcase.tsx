@@ -56,8 +56,8 @@ function CaseStudySection({
   })
 
   const beats: { label: string; text: string }[] = [
-    { label: "The challenge", text: study.challenge },
-    { label: "Our idea", text: study.idea },
+    ...(study.challenge ? [{ label: "The challenge", text: study.challenge }] : []),
+    ...(study.idea ? [{ label: "Our idea", text: study.idea }] : []),
     ...(study.result ? [{ label: "The result", text: study.result }] : []),
   ]
 
@@ -108,6 +108,22 @@ function CaseStudySection({
             </h2>
           </div>
 
+          {study.body && (
+            <div className="mt-8 space-y-5">
+              {study.body.map((paragraph, i) => (
+                <p key={i} {...reveal(200 + i * 120)}>
+                  <span className="block font-visby text-base leading-relaxed text-[#ddd] lg:text-lg">{paragraph}</span>
+                </p>
+              ))}
+              {study.closer && (
+                <p {...reveal(200 + study.body.length * 120)}>
+                  <span className="block text-xl font-black tracking-tight text-white lg:text-2xl">{study.closer}</span>
+                </p>
+              )}
+            </div>
+          )}
+
+          {beats.length > 0 && (
           <ol className="mt-8 space-y-5">
             {beats.map((beat, i) => (
               <li key={beat.label} {...reveal(200 + i * 120)}>
@@ -121,6 +137,7 @@ function CaseStudySection({
               </li>
             ))}
           </ol>
+          )}
 
           {study.inside && (
             <div {...reveal(560)}>
