@@ -3,7 +3,7 @@ import { existsSync } from "node:fs"
 import { join } from "node:path"
 import test from "node:test"
 
-import { STAGED_BRANDS, STAGED_PRICE_TIERS, STAGED_PRODUCTS } from "../../lib/seed-data/canadian-additions"
+import { STAGED_BRANDS, STAGED_BRAND_LIFESTYLE, STAGED_PRICE_TIERS, STAGED_PRODUCTS } from "../../lib/seed-data/canadian-additions"
 import { productPriceCurrency } from "../../lib/pricing/source"
 import { isCanadianSourced } from "../../lib/canadian-sourced"
 
@@ -39,5 +39,13 @@ test("staged price tiers start at 1 unit, increase, and decrease in price", () =
     const prices = tiers.map((t) => Number(t.unitPriceUsd))
     for (let i = 1; i < prices.length; i++) assert.ok(prices[i] < prices[i - 1], p.sku)
     for (const t of tiers) assert.match(t.unitPriceUsd, /^\d+\.\d{2}$/, p.sku)
+  }
+})
+
+test("every staged brand has an existing header photo", () => {
+  for (const b of STAGED_BRANDS) {
+    const src = STAGED_BRAND_LIFESTYLE[b.slug]
+    assert.ok(src, b.slug)
+    assert.ok(existsSync(join("public", src)), src)
   }
 })

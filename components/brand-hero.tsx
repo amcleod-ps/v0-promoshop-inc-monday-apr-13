@@ -7,6 +7,7 @@ import { brandLifestyleId } from "@/lib/image-registry"
 import { useImageSrc } from "@/hooks/use-image-src"
 import { useSiteText } from "@/components/site-content-provider"
 import { imageFitClass, imageFitKey, normalizeImageFit } from "@/lib/image-fit"
+import { STAGED_BRAND_LIFESTYLE } from "@/lib/seed-data/canadian-additions"
 
 // Keep the saved image display mode and the original brand assets.
 interface Props {
@@ -15,13 +16,14 @@ interface Props {
 
 export function BrandHero({ brand }: Props) {
   const lifestyleId = brandLifestyleId(brand.slug)
-  const lifestyleSrc = useImageSrc(lifestyleId, "")
+  const defaultLifestyle = STAGED_BRAND_LIFESTYLE[brand.slug] ?? ""
+  const lifestyleSrc = useImageSrc(lifestyleId, defaultLifestyle)
   // Admin-chosen display mode for the backdrop (cover crops to fill).
   const lifestyleFit = normalizeImageFit(
     useSiteText(imageFitKey(lifestyleId), "cover"),
   )
   const mobileImagePosition = lifestyleFit === "cover"
-    ? ({ yeti: "object-[75%_center]", patagonia: "object-[25%_center]", "peter-millar": "object-[75%_center]" }[brand.slug] ?? "object-center")
+    ? ({ yeti: "object-[75%_center]", patagonia: "object-[25%_center]", "peter-millar": "object-[75%_center]", "original-penguin": "object-[40%_center]", roots73: "object-[70%_center]", footjoy: "object-[30%_center]" }[brand.slug] ?? "object-center")
     : "object-center"
 
   return (
@@ -30,7 +32,7 @@ export function BrandHero({ brand }: Props) {
       {lifestyleSrc ? (
         <SiteImage
           imageId={lifestyleId}
-          defaultSrc=""
+          defaultSrc={defaultLifestyle}
           alt=""
           aria-hidden="true"
           width={1600}

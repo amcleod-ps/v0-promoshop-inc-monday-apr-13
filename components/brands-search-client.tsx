@@ -10,6 +10,7 @@ import { useImageSrc } from "@/hooks/use-image-src"
 import { useSiteText } from "@/components/site-content-provider"
 import { imageFitClass, imageFitKey, normalizeImageFit } from "@/lib/image-fit"
 import { MapleLeaf } from "@/components/maple-leaf"
+import { STAGED_BRAND_LIFESTYLE } from "@/lib/seed-data/canadian-additions"
 
 interface Brand {
   id: string
@@ -40,7 +41,8 @@ interface BrandsSearchClientProps {
  */
 function BrandCardMedia({ brand }: { brand: Brand }) {
   const headerId = brandLifestyleId(brand.slug)
-  const headerSrc = useImageSrc(headerId, "")
+  const defaultHeader = STAGED_BRAND_LIFESTYLE[brand.slug] ?? ""
+  const headerSrc = useImageSrc(headerId, defaultHeader)
   const headerFit = normalizeImageFit(useSiteText(imageFitKey(headerId), "cover"))
 
   if (headerSrc) {
@@ -48,7 +50,7 @@ function BrandCardMedia({ brand }: { brand: Brand }) {
       <div className="relative w-full aspect-[8/3] bg-[#f5f5f5] rounded overflow-hidden mb-6">
         <SiteImage
           imageId={headerId}
-          defaultSrc=""
+          defaultSrc={defaultHeader}
           // Decorative here — the card heading right below carries the brand
           // name; an admin-entered alt_text still wins inside SiteImage.
           alt=""

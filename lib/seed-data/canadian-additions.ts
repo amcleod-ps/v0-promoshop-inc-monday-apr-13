@@ -25,6 +25,18 @@ export const STAGED_BRANDS: StagedBrand[] = [
   { slug: "footjoy", name: "FootJoy", description: "Performance golf apparel with ProDry moisture control, stretch and a clean, tailored fit.", categories: ["Golf Apparel"] },
 ]
 
+/**
+ * Default header photos (8:3) for the staged brands: the brand card on
+ * /brands and the backdrop on /brands/<slug>. An image uploaded for the
+ * brand's `brand.<slug>.lifestyle` slot in /admin always wins.
+ */
+export const STAGED_BRAND_LIFESTYLE: Readonly<Record<string, string>> = {
+  "the-north-face": "/brands/the-north-face-lifestyle.webp",
+  "original-penguin": "/brands/original-penguin-lifestyle.webp",
+  roots73: "/brands/roots73-lifestyle.webp",
+  footjoy: "/brands/footjoy-lifestyle.webp",
+}
+
 export const STAGED_PRODUCTS: Product[] = [
   {
     sku: "JAK 002",
