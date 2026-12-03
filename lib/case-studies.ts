@@ -61,6 +61,26 @@ export const CASE_STUDIES: CaseStudy[] = [
     stats: [{ value: "12", label: "custom apparel pieces" }],
   },
   {
+    slug: "holiday-kitting",
+    client: "GrowCo",
+    title: "Personal, Down to the Name.",
+    category: "Holiday Kitting",
+    accent: "#c9a227",
+    images: [
+      {
+        src: "/case-studies/holiday-kitting-poster.jpg",
+        video: "/case-studies/holiday-kitting.mp4",
+        alt: "Video of the GrowCo holiday kit: a tumbler personalized with an employee's name, branded gloves and a Christmas party gift bag with a name tag",
+      },
+    ],
+    body: [
+      "A great gift says \"we thought of you.\" A great gift with your name on it says it louder. For this holiday kitting project, every employee received a custom tumbler personalized with their first name and last initial, paired with branded gloves to keep them warm through the season.",
+      "Each set was packed into a holiday-themed gift bag and finished with a personalized name tag on the front, so every kit arrived ready to hand out, no sorting, no guesswork.",
+      "We handled it all, from personalizing every item to matching, packing and tagging each kit by name, so the team didn't have to lift a finger.",
+    ],
+    closer: "Personalized gifts, packed and ready. Let's build your next kit.",
+  },
+  {
     slug: "custom-sneakers",
     client: "Custom Sneakers",
     title: "Your Brand. Their Kicks.",
