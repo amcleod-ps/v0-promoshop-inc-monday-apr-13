@@ -8,7 +8,7 @@ import { productPriceCurrency } from "../../lib/pricing/source"
 import { isCanadianSourced } from "../../lib/canadian-sourced"
 
 test("staged Canadian products are CAD-priced and Canadian sourced", () => {
-  assert.equal(STAGED_PRODUCTS.length, 32)
+  assert.equal(STAGED_PRODUCTS.length, 33)
   for (const p of STAGED_PRODUCTS) {
     assert.equal(productPriceCurrency(p.sku), "CAD", p.sku)
     assert.equal(isCanadianSourced(p), true, p.sku)

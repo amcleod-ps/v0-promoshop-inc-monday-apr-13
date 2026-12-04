@@ -631,6 +631,26 @@ export const STAGED_PRODUCTS: Product[] = [
     description: "The Brooke Hoodie is made for all-day comfort with an adjustable hood and easy fit. Finished with in-seam pockets and ribbed cuffs and body band for a clean, casual feel.",
     tags: ["canada", "sourced from canada"],
   },
+  {
+    sku: "SWE 117",
+    name: "Levelwear Aiden Men's Hoodie",
+    category: "Sweaters",
+    brands: ["Levelwear"],
+    brandSlugs: ["levelwear"],
+    gender: ["Mens"],
+    colours: [
+      { name: "Black", hex: "#2c2927", images: ["/products/canada/swe-117/black-angle-1.webp", "/products/canada/swe-117/black-angle-4.webp", "/products/canada/swe-117/black-angle-5.webp"] },
+      { name: "Aloe Mist", hex: "#b5dbd2", images: ["/products/canada/swe-117/aloe-mist-angle-1.webp"] },
+      { name: "Ice", hex: "#76a2db", images: ["/products/canada/swe-117/ice-2-angle-1.webp"] },
+      { name: "Navy", hex: "#011b2b", images: ["/products/canada/swe-117/navy-angle-1.webp"] },
+      { name: "Pebble", hex: "#7a868e", images: ["/products/canada/swe-117/pebble-angle-1.webp"] },
+      { name: "Solar Zest", hex: "#efe57a", images: ["/products/canada/swe-117/solar-zest-angle-1.webp"] },
+    ],
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    minQty: 1,
+    description: "The Aiden Hoodie delivers comfort with performance styling. Crafted from textured jacquard fabric with moisture-wicking technology, designed to keep you comfortable through changing conditions on and off the course.",
+    tags: ["canada", "sourced from canada"],
+  },
 ]
 
 /** CAD listing prices at 1 / 12 / 24 / 48 units (stored in the legacy USD-named field). */
@@ -667,4 +687,5 @@ export const STAGED_PRICE_TIERS: Readonly<Record<string, readonly PriceTier[]>> 
   "PUL 028": [{ tierStartQuantity: 1, unitPriceUsd: "52.50" }, { tierStartQuantity: 12, unitPriceUsd: "51.45" }, { tierStartQuantity: 24, unitPriceUsd: "50.66" }, { tierStartQuantity: 48, unitPriceUsd: "49.88" }],
   "SWE 118": [{ tierStartQuantity: 1, unitPriceUsd: "77.00" }, { tierStartQuantity: 12, unitPriceUsd: "75.46" }, { tierStartQuantity: 24, unitPriceUsd: "74.31" }, { tierStartQuantity: 48, unitPriceUsd: "73.15" }],
   "SWE 119": [{ tierStartQuantity: 1, unitPriceUsd: "70.00" }, { tierStartQuantity: 12, unitPriceUsd: "68.60" }, { tierStartQuantity: 24, unitPriceUsd: "67.55" }, { tierStartQuantity: 48, unitPriceUsd: "66.50" }],
+  "SWE 117": [{ tierStartQuantity: 1, unitPriceUsd: "70.00" }, { tierStartQuantity: 12, unitPriceUsd: "68.60" }, { tierStartQuantity: 24, unitPriceUsd: "67.55" }, { tierStartQuantity: 48, unitPriceUsd: "66.50" }],
 }
