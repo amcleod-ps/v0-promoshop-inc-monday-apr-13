@@ -11,6 +11,7 @@ import { ProductSort } from "@/components/studio/product-sort"
 import { sortProductsByPrice, type ProductSortOrder } from "@/lib/pricing/catalog-sort"
 import { useLocale } from "@/lib/locale-context"
 import { MapleLeaf } from "@/components/maple-leaf"
+import { catalogGroupRank } from "@/lib/catalog-order"
 import { CANADIAN_SOURCED_CATEGORY, isCanadianSourced } from "@/lib/canadian-sourced"
 import { useSiteText } from "@/components/site-content-provider"
 import { textFallback } from "@/lib/cms/text-slots"
@@ -178,13 +179,18 @@ export default function StudioClient({ products, categories: baseCategories, bra
 
     if (sortOrder === "price-asc" && pricing.enabled) return sortProductsByPrice(matched, pricing.tiersBySku)
 
-    // No region tags in the catalog yet → leave the seeded sort_order alone.
-    if (!catalogHasRegionTags) return matched
-    // Stable partition: region-tagged first, original order kept within each
-    // group (the explicit index tiebreak doesn't lean on Array.sort stability).
+    // Recommended order: pullovers, hoodies, polos, t-shirts, then the rest
+    // (lib/catalog-order.ts). Within a group, region-tagged products come
+    // first when the catalog has region tags; otherwise the seeded
+    // sort_order is kept (explicit index tiebreak, no reliance on stability).
     return matched
-      .map((p, i) => ({ p, i, region: (p.tags ?? []).includes(regionTag) ? 0 : 1 }))
-      .sort((a, b) => a.region - b.region || a.i - b.i)
+      .map((p, i) => ({
+        p,
+        i,
+        group: catalogGroupRank(p),
+        region: catalogHasRegionTags && !(p.tags ?? []).includes(regionTag) ? 1 : 0,
+      }))
+      .sort((a, b) => a.group - b.group || a.region - b.region || a.i - b.i)
       .map((x) => x.p)
   }, [products, activeCategory, activeGender, activeBrand, activeTag, deferredSearchTerm, regionTag, catalogHasRegionTags, sortOrder, pricing])
 
