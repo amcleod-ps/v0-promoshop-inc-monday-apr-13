@@ -7,6 +7,7 @@ import { ProductSort } from "@/components/studio/product-sort"
 import { sortProductsByPrice, type ProductSortOrder } from "@/lib/pricing/catalog-sort"
 import type { Product } from "@/lib/products"
 import type { CustomerPricingState } from "@/lib/supabase/pricing"
+import { useSitePricing } from "@/hooks/use-site-pricing"
 
 /**
  * The product grid for a collection detail page. Reuses the Studio's
@@ -23,9 +24,10 @@ export function CollectionProducts({
   const [selected, setSelected] = useState<Product | null>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [sortOrder, setSortOrder] = useState<ProductSortOrder>("recommended")
+  const sitePricing = useSitePricing(pricing, products)
   const sortedProducts = useMemo(
-    () => sortOrder === "price-asc" && pricing.enabled ? sortProductsByPrice(products, pricing.tiersBySku) : products,
-    [products, pricing, sortOrder],
+    () => sortOrder === "price-asc" && pricing.enabled ? sortProductsByPrice(products, sitePricing.tiersBySku) : products,
+    [products, pricing.enabled, sitePricing, sortOrder],
   )
 
   const open = (p: Product) => {
@@ -60,7 +62,7 @@ export function CollectionProducts({
         isOpen={isOpen}
         onClose={close}
         pricingEnabled={pricing.enabled}
-        tiers={selected ? pricing.tiersBySku[selected.sku] ?? [] : []}
+        tiers={selected ? sitePricing.tiersBySku[selected.sku] ?? [] : []}
       />
     </>
   )

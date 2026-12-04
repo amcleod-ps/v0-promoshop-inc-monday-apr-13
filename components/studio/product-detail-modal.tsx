@@ -18,7 +18,8 @@ import {
   tierRangeLabel,
 } from "@/lib/pricing/presentation"
 import { missingPricingNotice, productPricingNotice, isCurrencyConversionNotice, CONVERSION_NOTICE_CLASS } from "@/lib/pricing/notices"
-import { productPriceCurrency, productPricingSource } from "@/lib/pricing/source"
+import { productPricingSource } from "@/lib/pricing/source"
+import { siteCurrency } from "@/lib/pricing/landed"
 import { usePricingNotices } from "@/hooks/use-pricing-notices"
 
 interface ProductDetailModalProps {
@@ -206,7 +207,7 @@ export function ProductDetailModal({
   const canAdd = totalCombinations > 0
 
   if (!product || !isOpen) return null
-  const productCurrency = productPriceCurrency(product.sku)
+  const productCurrency = siteCurrency(product.sku, locale)
   const pricingSource = productPricingSource(product)
   const pricingNotice = productPricingNotice(pricingNotices, locale, pricingSource)
   const conversionNotice = isCurrencyConversionNotice(locale, pricingSource)

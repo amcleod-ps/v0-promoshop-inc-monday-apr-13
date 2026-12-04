@@ -45,6 +45,8 @@ export interface SnapshotProduct {
   readonly name: string
   readonly minimumQuantity: number
   readonly isActive: boolean
+  /** Catalogue category; selects the duty class for landed CAD pricing. */
+  readonly category?: string
 }
 
 export type SnapshotSkuStatus =

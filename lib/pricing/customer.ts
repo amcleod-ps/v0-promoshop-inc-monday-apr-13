@@ -44,6 +44,8 @@ export interface CustomerPricingSummary {
 export function buildCustomerPricingSummary(
   lines: readonly CustomerPricingLine[],
   tiersBySku: PricingTierMap,
+  /** Site currency per SKU; defaults to the catalogue mapping. */
+  currencyFor: (sku: string) => PricingCurrency = productPriceCurrency,
 ): CustomerPricingSummary {
   const empty: CustomerPricingSummary = {
     bySku: {},
@@ -76,7 +78,7 @@ export function buildCustomerPricingSummary(
       : null
 
     if (calculation?.status === "priced") {
-      const currency = productPriceCurrency(sku)
+      const currency = currencyFor(sku)
       bySku[sku] = {
         status: "priced",
         sku,

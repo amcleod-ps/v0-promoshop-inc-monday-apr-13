@@ -17,6 +17,7 @@ import { useSiteText } from "@/components/site-content-provider"
 import { textFallback } from "@/lib/cms/text-slots"
 import type { Product } from "@/lib/products"
 import type { CustomerPricingState } from "@/lib/supabase/pricing"
+import { useSitePricing } from "@/hooks/use-site-pricing"
 import { displayTag, regionTagForLocale, hasAnyRegionTag } from "@/lib/tags"
 
 interface Props {
@@ -87,6 +88,7 @@ function FilterOption({
 
 export default function StudioClient({ products, categories: baseCategories, brands, tags, pricing, initialCategory, view = "studio" }: Props) {
   const { t, locale } = useLocale()
+  const sitePricing = useSitePricing(pricing, products)
   const canadianView = view === "canadian"
   // The Canadian site (and the Canadian Sourced page) adds a "Canadian
   // Sourced" category right after "All", shown with a maple leaf.
@@ -177,7 +179,7 @@ export default function StudioClient({ products, categories: baseCategories, bra
       return catOk && genderOk && brandOk && tagOk && searchOk
     })
 
-    if (sortOrder === "price-asc" && pricing.enabled) return sortProductsByPrice(matched, pricing.tiersBySku)
+    if (sortOrder === "price-asc" && pricing.enabled) return sortProductsByPrice(matched, sitePricing.tiersBySku)
 
     // Recommended order: pullovers, hoodies, polos, t-shirts, then the rest
     // (lib/catalog-order.ts). Within a group, region-tagged products come
@@ -192,7 +194,7 @@ export default function StudioClient({ products, categories: baseCategories, bra
       }))
       .sort((a, b) => a.group - b.group || a.region - b.region || a.i - b.i)
       .map((x) => x.p)
-  }, [products, activeCategory, activeGender, activeBrand, activeTag, deferredSearchTerm, regionTag, catalogHasRegionTags, sortOrder, pricing])
+  }, [products, activeCategory, activeGender, activeBrand, activeTag, deferredSearchTerm, regionTag, catalogHasRegionTags, sortOrder, pricing.enabled, sitePricing])
 
   const openProductDetail = (product: Product) => {
     setSelectedProduct(product)
@@ -409,7 +411,7 @@ export default function StudioClient({ products, categories: baseCategories, bra
         isOpen={isModalOpen}
         onClose={closeProductDetail}
         pricingEnabled={pricing.enabled}
-        tiers={selectedProduct ? pricing.tiersBySku[selectedProduct.sku] ?? [] : []}
+        tiers={selectedProduct ? sitePricing.tiersBySku[selectedProduct.sku] ?? [] : []}
       />
     </div>
   )

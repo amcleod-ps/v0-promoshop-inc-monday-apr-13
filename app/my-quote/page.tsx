@@ -25,6 +25,7 @@ export default async function MyQuotePage() {
   const pickerProducts: PickerProduct[] = catalog.map((p) => ({
     sku: p.sku,
     name: p.name,
+    category: p.category,
     sizes: p.sizes,
     colours: p.colours.map((c) => ({ name: c.name, image: c.images[0] ?? "" })),
   }))

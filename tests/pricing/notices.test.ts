@@ -55,7 +55,7 @@ test("an empty, blank, or null saved value shows the default", () => {
 test("the site and product source select all four regional notices", () => {
   const notices = resolvePricingNotices({
     "pricing.notice.canada_canadian": { value: "Canada site, Canadian source." },
-    "pricing.notice.canada_usa": { value: "Canada site, USA source." },
+    "pricing.notice.canada_usa_landed": { value: "Canada site, USA source." },
     "pricing.notice.usa_canadian": { value: "USA site, Canadian source." },
     "pricing.notice.usa_usa": { value: "USA site, USA source." },
   })

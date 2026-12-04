@@ -14,6 +14,8 @@ import { textFallback } from "@/lib/cms/text-slots"
 import { submitQuoteRequest } from "@/app/actions/quotes"
 import { HoneypotField } from "@/components/honeypot-field"
 import { buildCustomerPricingSummary } from "@/lib/pricing/customer"
+import { siteCurrency } from "@/lib/pricing/landed"
+import { useSitePricing } from "@/hooks/use-site-pricing"
 import { calculateSubtotalUsd } from "@/lib/pricing/money"
 import { formatPrice, tierPriceBasisLabel } from "@/lib/pricing/presentation"
 import { missingPricingNotice, productPricingNotice, isCurrencyConversionNotice, CONVERSION_NOTICE_CLASS } from "@/lib/pricing/notices"
@@ -30,6 +32,7 @@ import type { CustomerPricingState } from "@/lib/supabase/pricing"
 export interface PickerProduct {
   sku: string
   name: string
+  category?: string
   sizes: string[]
   colours: Array<{ name: string; image: string }>
 }
@@ -85,6 +88,7 @@ export default function MyQuoteClient({
   // info; bots that autofill it are silently discarded server-side. Not
   // named "website": browser autofill matches that name (silent lead loss).
   const [hpCheck, setHpCheck] = useState("")
+  const sitePricing = useSitePricing(pricing, products)
   const pricingSummary = useMemo(
     () =>
       pricing.enabled
@@ -93,10 +97,11 @@ export default function MyQuoteClient({
               productSku: item.productSku,
               quantity: item.quantity,
             })),
-            pricing.tiersBySku,
+            sitePricing.tiersBySku,
+            (sku) => siteCurrency(sku, locale),
           )
         : null,
-    [items, pricing],
+    [items, pricing.enabled, sitePricing, locale],
   )
   // One entry per distinct notice; currency-conversion notices are flagged
   // so they render highlighted in red.
@@ -201,6 +206,7 @@ export default function MyQuoteClient({
         })),
         displayed_total_usd: pricingSummary?.estimatedTotalUsd ?? undefined,
         displayed_totals: pricingSummary?.estimatedTotalsByCurrency,
+        site: locale,
       })
 
       if (result.success) {

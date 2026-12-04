@@ -5,6 +5,7 @@ import { headers } from "next/headers"
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { loadQuotePricingContext } from "@/lib/supabase/pricing"
+import { siteCurrency, siteTiers } from "@/lib/pricing/landed"
 import { sendQuoteNotification } from "@/lib/email/quote-notification"
 import { rateLimit } from "@/lib/rate-limit"
 import {
@@ -56,6 +57,9 @@ const quoteRequestSchema = z.object({
   // What the browser last showed the customer. Used only to detect that the
   // price moved underneath them; it never becomes the stored figure.
   displayed_total_usd: z.string().trim().max(32).optional(),
+  // Which site the customer priced on: the Canadian site shows U.S.-sourced
+  // items at landed CAD, so the server recalculates the same way.
+  site: z.enum(["CAN", "USA"]).optional(),
   displayed_totals: z.object({
     CAD: z.string().trim().max(32).optional(),
     USD: z.string().trim().max(32).optional(),
@@ -112,11 +116,13 @@ async function recalculatePricing(
     return null
   }
 
+  const site = validated.site ?? "USA"
   const result = buildQuotePricingSnapshot(
     items,
     context.products,
-    context.tiers,
+    siteTiers(context.tiers, site, (sku) => context.products.get(sku)?.category),
     new Date().toISOString(),
+    (sku) => siteCurrency(sku, site),
   )
 
   if (result.status !== "built") {

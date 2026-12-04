@@ -23,6 +23,7 @@ interface PricingProductRow {
   name: unknown
   min_qty: unknown
   is_active: unknown
+  category?: unknown
 }
 
 type AdminClient = ReturnType<typeof createAdminClient>
@@ -273,7 +274,7 @@ export async function loadQuotePricingContext(
 
   const { data, error } = await supabase
     .from("products")
-    .select("sku, name, min_qty, is_active")
+    .select("sku, name, min_qty, is_active, category")
     .in("sku", requestedSkus)
 
   if (error || !Array.isArray(data)) return { status: "unavailable" }
@@ -297,6 +298,7 @@ export async function loadQuotePricingContext(
       name: row.name,
       minimumQuantity: row.min_qty,
       isActive: row.is_active,
+      category: typeof row.category === "string" ? row.category : undefined,
     })
   }
 
@@ -305,7 +307,7 @@ export async function loadQuotePricingContext(
   for (const sku of requestedSkus) {
     const staged = STAGED_PRODUCTS.find((p) => p.sku === sku)
     if (staged && !products.has(sku)) {
-      products.set(sku, { sku, name: staged.name, minimumQuantity: staged.minQty, isActive: true })
+      products.set(sku, { sku, name: staged.name, minimumQuantity: staged.minQty, isActive: true, category: staged.category })
     }
   }
 

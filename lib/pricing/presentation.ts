@@ -13,7 +13,7 @@ export const CANADA_CANADIAN_PRICING_COPY =
   "Final pricing may vary depending on decoration, artwork, quantities, shipping, and provincial taxes. Once you submit your quote request, a PromoShop specialist will review your selections and provide a customized quote with confirmed pricing."
 
 export const CANADA_USA_PRICING_COPY =
-  "Product sourced from USA. PromoShop team will convert pricing to CAD based on exchange rates, duties, taxes, and shipping."
+  "This is a U.S.-sourced item. Prices shown are landed CAD pricing, which includes duties, GST and brokerage fees."
 
 export const USA_CANADIAN_PRICING_COPY =
   "Product sourced from Canada. PromoShop team will convert pricing to USD based on exchange rates, duties, taxes, and shipping."

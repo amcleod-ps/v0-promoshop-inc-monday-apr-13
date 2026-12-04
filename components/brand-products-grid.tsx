@@ -10,6 +10,7 @@ import { sortProductsByPrice, type ProductSortOrder } from "@/lib/pricing/catalo
 import { useLocale } from "@/lib/locale-context"
 import type { Product } from "@/lib/products"
 import type { CustomerPricingState } from "@/lib/supabase/pricing"
+import { useSitePricing } from "@/hooks/use-site-pricing"
 
 // Brand page products grid — client-side so the detail modal can open in
 // place. Previously the grid wrapped each card in a <Link> to /studio which
@@ -25,9 +26,10 @@ export function BrandProductsGrid({ products, brandName, pricing }: Props) {
   const [selected, setSelected] = useState<Product | null>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [sortOrder, setSortOrder] = useState<ProductSortOrder>("recommended")
+  const sitePricing = useSitePricing(pricing, products)
   const sortedProducts = useMemo(
-    () => sortOrder === "price-asc" && pricing.enabled ? sortProductsByPrice(products, pricing.tiersBySku) : products,
-    [products, pricing, sortOrder],
+    () => sortOrder === "price-asc" && pricing.enabled ? sortProductsByPrice(products, sitePricing.tiersBySku) : products,
+    [products, pricing.enabled, sitePricing, sortOrder],
   )
 
   const openModal = (product: Product) => {
@@ -80,7 +82,7 @@ export function BrandProductsGrid({ products, brandName, pricing }: Props) {
         isOpen={isOpen}
         onClose={closeModal}
         pricingEnabled={pricing.enabled}
-        tiers={selected ? pricing.tiersBySku[selected.sku] ?? [] : []}
+        tiers={selected ? sitePricing.tiersBySku[selected.sku] ?? [] : []}
       />
     </>
   )

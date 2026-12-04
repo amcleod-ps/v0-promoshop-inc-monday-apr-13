@@ -46,6 +46,8 @@ export function buildQuotePricingSnapshot(
   products: ReadonlyMap<string, SnapshotProduct>,
   tiers: PricingTierMap,
   calculatedAt: string,
+  /** Site currency per SKU; defaults to the catalogue mapping. */
+  currencyFor: (sku: string) => PricingCurrency = productPriceCurrency,
 ): QuoteSnapshotResult {
   if (!Array.isArray(lines) || lines.length === 0) {
     return { status: "failed", reason: "no_lines" }
@@ -104,7 +106,7 @@ export function buildQuotePricingSnapshot(
     const variantLines = variantsBySku.get(sku) ?? []
     const product = products.get(sku)
     // Currency comes from the approved catalogue mapping, never a cart field.
-    const currency = productPriceCurrency(product?.sku ?? sku)
+    const currency = currencyFor(product?.sku ?? sku)
 
     let status: SnapshotSkuStatus
     let tierStartQuantity: number | null = null

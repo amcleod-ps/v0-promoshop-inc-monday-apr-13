@@ -38,8 +38,10 @@ export const PRICING_NOTICE_SLOTS: readonly PricingNoticeSlot[] = [
   },
   {
     notice: "canadaUsa",
-    key: "pricing.notice.canada_usa",
-    label: "Canada site (.ca): products sourced from USA",
+    // New key with the landed-CAD wording, so an older override of the
+    // conversion copy cannot keep showing.
+    key: "pricing.notice.canada_usa_landed",
+    label: "Canada site (.ca): U.S.-sourced items (landed CAD)",
     fallback: CANADA_USA_PRICING_COPY,
   },
   {
