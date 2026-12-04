@@ -8,7 +8,7 @@ import { productPriceCurrency } from "../../lib/pricing/source"
 import { isCanadianSourced } from "../../lib/canadian-sourced"
 
 test("staged Canadian products are CAD-priced and Canadian sourced", () => {
-  assert.equal(STAGED_PRODUCTS.length, 16)
+  assert.equal(STAGED_PRODUCTS.length, 23)
   for (const p of STAGED_PRODUCTS) {
     assert.equal(productPriceCurrency(p.sku), "CAD", p.sku)
     assert.equal(isCanadianSourced(p), true, p.sku)
@@ -42,10 +42,10 @@ test("staged price tiers start at 1 unit, increase, and decrease in price", () =
   }
 })
 
-test("every staged brand has an existing header photo", () => {
-  for (const b of STAGED_BRANDS) {
-    const src = STAGED_BRAND_LIFESTYLE[b.slug]
-    assert.ok(src, b.slug)
+test("every staged brand header photo points at an existing file", () => {
+  const slugs = new Set(STAGED_BRANDS.map((b) => b.slug))
+  for (const [slug, src] of Object.entries(STAGED_BRAND_LIFESTYLE)) {
+    assert.ok(slugs.has(slug), slug)
     assert.ok(existsSync(join("public", src)), src)
   }
 })

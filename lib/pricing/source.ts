@@ -11,11 +11,12 @@ export type PricingTotals = Partial<Record<PricingCurrency, string>>
 export const CANADIAN_PRICE_SKUS = [
   "BAG 109", "BAG 110", "SWE 105", "TUM 103", "TUM 104",
   "BAG 129", "TUM 105", "TUM 106", "TUM 107",
-  // 2026 master CAN SKU list additions (SanMar Canada + Trimark), staged in
+  // 2026 master CAN SKU list additions (SanMar Canada, Trimark, S&S), staged in
   // lib/seed-data/canadian-additions.ts.
   "JAK 002", "JAK 003", "TOP 121", "PUL 016", "TOP 122", "TOP 123",
   "PUL 021", "PUL 022", "PUL 023", "PUL 024", "SWE 115", "SWE 116",
   "TOP 127", "TOP 128", "PUL 025", "PUL 026",
+  "TOP 124", "TOP 125", "PUL 017", "PUL 018", "TOP 126", "PUL 019", "PUL 020",
 ] as const
 
 /** U.S. source rows in the same approved workbook, independent of availability. */
