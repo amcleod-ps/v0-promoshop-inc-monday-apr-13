@@ -17,6 +17,8 @@ export const CANADIAN_PRICE_SKUS = [
   "PUL 021", "PUL 022", "PUL 023", "PUL 024", "SWE 115", "SWE 116",
   "TOP 127", "TOP 128", "PUL 025", "PUL 026",
   "TOP 124", "TOP 125", "PUL 017", "PUL 018", "TOP 126", "PUL 019", "PUL 020",
+  "HAT 008", "HAT 009", "TOP 129", "TOP 130", "TOP 131", "PUL 027", "PUL 028",
+  "SWE 118", "SWE 119",
 ] as const
 
 /** U.S. source rows in the same approved workbook, independent of availability. */

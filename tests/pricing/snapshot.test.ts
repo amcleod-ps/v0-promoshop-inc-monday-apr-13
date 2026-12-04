@@ -58,10 +58,10 @@ test("approved Canadian source rows control currency without an exchange convers
   assert.equal(productPricingSource({ sku: "NEW SKU", tags: ["canada", "usa"] }), null)
   assert.equal(productPricingSource({ sku: "NEW SKU", tags: ["usa"] }), null)
   assert.equal(productPricingSource({ sku: "BAG 105", tags: ["canada", "usa"] }), "USA")
-  // 9 workbook rows + 23 rows from the 2026 master CAN SKU list.
-  assert.equal(CANADIAN_PRICE_SKUS.length, 32)
+  // 9 workbook rows + 32 rows from the 2026 master CAN SKU list.
+  assert.equal(CANADIAN_PRICE_SKUS.length, 41)
   assert.equal(AMERICAN_PRICE_SKUS.length, 90)
-  assert.equal(new Set([...CANADIAN_PRICE_SKUS, ...AMERICAN_PRICE_SKUS]).size, 122)
+  assert.equal(new Set([...CANADIAN_PRICE_SKUS, ...AMERICAN_PRICE_SKUS]).size, 131)
 })
 
 test("mixed snapshots retain exact separate totals and reject missing, stale or combined figures", () => {
