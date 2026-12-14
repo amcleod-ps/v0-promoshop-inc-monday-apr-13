@@ -18,6 +18,7 @@ import { textFallback } from "@/lib/cms/text-slots"
 import type { Product } from "@/lib/products"
 import type { CustomerPricingState } from "@/lib/supabase/pricing"
 import { useSitePricing } from "@/hooks/use-site-pricing"
+import { BUDGET_RANGES, matchesBudget, type BudgetRangeId } from "@/lib/pricing/budget"
 import { displayTag, regionTagForLocale, hasAnyRegionTag } from "@/lib/tags"
 
 interface Props {
@@ -137,10 +138,11 @@ export default function StudioClient({ products, categories: baseCategories, bra
   const [activeGender, setActiveGender] = useState("All")
   const [activeBrand, setActiveBrand] = useState("All")
   const [activeTag, setActiveTag] = useState("All")
+  const [activeBudget, setActiveBudget] = useState<BudgetRangeId | "All">("All")
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const activeFilterCount = [activeCategory, activeGender, activeBrand, activeTag].filter((value) => value !== "All").length
+  const activeFilterCount = [activeCategory, activeGender, activeBrand, activeTag, activeBudget].filter((value) => value !== "All").length
 
   const genders = ["All", "Men's", "Women's", "Unisex"]
 
@@ -176,7 +178,9 @@ export default function StudioClient({ products, categories: baseCategories, bra
         product.category.toLowerCase().includes(searchLower) ||
         (product.tags ?? []).join(" ").includes(searchLower)
 
-      return catOk && genderOk && brandOk && tagOk && searchOk
+      const budgetOk = activeBudget === "All" || !pricing.enabled || matchesBudget(product.sku, sitePricing.tiersBySku, activeBudget)
+
+      return catOk && genderOk && brandOk && tagOk && budgetOk && searchOk
     })
 
     if (sortOrder === "price-asc" && pricing.enabled) return sortProductsByPrice(matched, sitePricing.tiersBySku)
@@ -194,7 +198,7 @@ export default function StudioClient({ products, categories: baseCategories, bra
       }))
       .sort((a, b) => a.group - b.group || a.region - b.region || a.i - b.i)
       .map((x) => x.p)
-  }, [products, activeCategory, activeGender, activeBrand, activeTag, deferredSearchTerm, regionTag, catalogHasRegionTags, sortOrder, pricing.enabled, sitePricing])
+  }, [products, activeCategory, activeGender, activeBrand, activeTag, deferredSearchTerm, activeBudget, regionTag, catalogHasRegionTags, sortOrder, pricing.enabled, sitePricing])
 
   const openProductDetail = (product: Product) => {
     setSelectedProduct(product)
@@ -265,7 +269,7 @@ export default function StudioClient({ products, categories: baseCategories, bra
           <div id="catalog-filters" className={`${filtersOpen ? "block" : "hidden"} lg:block pt-4 lg:pt-0`}>
           {activeFilterCount > 0 && (
             <button type="button" className="min-h-11 mb-3 text-sm font-semibold underline text-[#373a36]"
-              onClick={() => { setActiveCategory("All"); setActiveGender("All"); setActiveBrand("All"); setActiveTag("All") }}>
+              onClick={() => { setActiveCategory("All"); setActiveGender("All"); setActiveBrand("All"); setActiveTag("All"); setActiveBudget("All") }}>
               Clear filters
             </button>
           )}
@@ -286,6 +290,30 @@ export default function StudioClient({ products, categories: baseCategories, bra
               ))}
             </div>
           </div>
+
+          {/* Budget Filter: starting unit price as the site shows it (landed
+              CAD on the Canadian site). Hidden when pricing is off. */}
+          {pricing.enabled && (
+            <div className="mb-7">
+              <h2 className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#555] mb-2.5 pb-2 border-b border-[#ccc]">
+                Budget per item
+              </h2>
+              <div className="flex flex-wrap lg:flex-col gap-1">
+                <FilterOption label="Any budget" active={activeBudget === "All"} onClick={() => setActiveBudget("All")} />
+                {BUDGET_RANGES.map((range) => (
+                  <FilterOption
+                    key={range.id}
+                    label={range.label}
+                    active={activeBudget === range.id}
+                    onClick={() => setActiveBudget(range.id)}
+                  />
+                ))}
+              </div>
+              <p className="mt-2 text-[11px] leading-snug text-[#666]">
+                Based on the starting price per item{locale === "CAN" ? " in CAD" : ""}.
+              </p>
+            </div>
+          )}
 
           {/* Gender Filter */}
           <div className="mb-7">

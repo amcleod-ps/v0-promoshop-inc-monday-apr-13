@@ -19,9 +19,8 @@ const navigation = [
   { name: "Home", href: "/" },
   { name: "Studio", href: "/studio" },
   { name: "Brands", href: "/brands" },
-  { name: "START MY QUOTE", href: "/my-quote" },
   { name: "About", href: "/about" },
-  { name: "Collection", href: "/collections" },
+  { name: "Collections", href: "/collections" },
   { name: "Case Studies", href: "/case-studies" },
 ]
 
@@ -123,7 +122,7 @@ export function Header() {
     <header className={`bg-white ${scrolled ? "shadow-md" : ""} sticky top-0 z-50 transition-all duration-300`}>
       {/* Top utility bar */}
       <div className="bg-[#373a36] text-white">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 flex items-center justify-between py-2">
+        <div className="mx-auto max-w-[1600px] px-6 lg:px-8 xl:px-10 flex items-center justify-between py-2">
           <a
             href={config.primaryContact.phoneHref}
             className="flex items-center gap-1.5 text-xs font-visby"
@@ -164,9 +163,13 @@ export function Header() {
       {accountError && <p role="alert" className="px-6 py-3 bg-red-50 text-[#b8322c]">{accountError}</p>}
 
       {/* Main nav */}
-      <nav className="mx-auto max-w-7xl flex items-center justify-between gap-2 px-6 py-1 lg:py-4 lg:px-8 border-b border-[#e5e5e5]">
+      {/* Logo hard left, quote CTA + region toggle hard right, menu spread
+          across the middle. Below xl (1024-1279px) the menu drops to its own
+          centred row so it never has to squeeze; from xl it sits in line.
+          "Start my quote" is not repeated in the menu: the red CTA is it. */}
+      <nav className="mx-auto max-w-[1600px] flex flex-wrap items-center justify-between gap-x-6 px-6 py-1 lg:py-3 lg:px-8 xl:px-10 border-b border-[#e5e5e5]">
         {/* Logo */}
-        <Link href="/" className="flex-shrink-0">
+        <Link href="/" className="flex-shrink-0 order-1">
           {/* Declared dimensions must match the real 3:2 file ratio or the
               nav reflows when the image decodes (layout shift). */}
           <SiteImage
@@ -181,7 +184,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex lg:items-center lg:gap-0 xl:gap-1">
+        <div className="hidden lg:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 items-center justify-center gap-x-8 xl:gap-x-6 2xl:gap-x-10 mt-2 pt-2 border-t border-[#eee] xl:mt-0 xl:pt-0 xl:border-0">
           {navItems.map((item) => {
             const isActive = pathname === item.href
             return (
@@ -189,9 +192,9 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`whitespace-nowrap text-[11px] xl:text-xs 2xl:text-[13px] font-bold uppercase tracking-normal xl:tracking-wide px-1 xl:px-1.5 2xl:px-2 py-2 rounded-full transition-colors ${
+                className={`whitespace-nowrap text-xs 2xl:text-[13px] font-bold uppercase tracking-wider px-1 py-2 transition-colors ${
                   isActive
-                    ? "text-[#b8322c] bg-[#ef473f]/5 underline underline-offset-8"
+                    ? "text-[#b8322c] underline decoration-2 underline-offset-8"
                     : "text-[#373a36] hover:text-[#b8322c]"
                 }`}
               >
@@ -202,13 +205,13 @@ export function Header() {
         </div>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex lg:items-center lg:gap-2 xl:gap-4">
+        <div className="hidden lg:flex order-2 xl:order-3 items-center gap-4">
           <LocaleToggle />
           <Link
             href="/my-quote"
-            className="shimmer-cta relative flex items-center gap-2 whitespace-nowrap bg-[#b8322c] text-white px-3 xl:px-5 py-2.5 text-[11px] xl:text-xs font-bold uppercase tracking-wide xl:tracking-wider rounded-full hover:bg-[#a62d27] transition-colors"
+            className="shimmer-cta relative flex items-center gap-2 whitespace-nowrap bg-[#b8322c] text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#a62d27] transition-colors"
           >
-            <ShoppingBag className="hidden xl:block w-4 h-4 shrink-0 relative z-10" />
+            <ShoppingBag className="w-4 h-4 shrink-0 relative z-10" aria-hidden="true" />
             <span className="relative z-10">{quoteCta}</span>
           </Link>
         </div>
@@ -216,7 +219,7 @@ export function Header() {
         {/* Mobile menu button — padded so the tap target clears 44px. */}
         <button
           type="button"
-          className="lg:hidden text-[#373a36] p-2.5 -mr-2.5 rounded-full hover:bg-[#f5f5f5] transition-colors"
+          className="lg:hidden order-2 text-[#373a36] p-2.5 -mr-2.5 rounded-full hover:bg-[#f5f5f5] transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           ref={menuButtonRef}
           aria-expanded={mobileMenuOpen}

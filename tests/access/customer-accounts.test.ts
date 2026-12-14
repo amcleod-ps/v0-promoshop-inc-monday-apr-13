@@ -63,3 +63,14 @@ test("account input accepts password-manager text and rejects unsafe or oversize
   assert.equal(customerSignUpSchema.safeParse({ ...profile, password: "short" }).success, false)
   assert.equal(customerSignUpSchema.safeParse({ ...profile, company: "x".repeat(201) }).success, false)
 })
+
+test("sign-up questionnaire: new clients answer both questions; existing clients answer none", () => {
+  const base = { username: "client_1", email: "c@example.test", firstName: "First", lastName: "Last", company: "", phone: "", jobTitle: "", password: "a long password with spaces" }
+  assert.equal(customerSignUpSchema.safeParse({ ...base, clientType: "existing" }).success, true)
+  assert.equal(customerSignUpSchema.safeParse({ ...base, clientType: "new" }).success, false)
+  assert.equal(customerSignUpSchema.safeParse({ ...base, clientType: "new", purchaseFrequency: "yearly", merchUses: [] }).success, false)
+  const ok = customerSignUpSchema.parse({ ...base, clientType: "new", purchaseFrequency: "yearly", merchUses: ["events", "employee-gifts"] })
+  assert.deepEqual(ok.merchUses, ["events", "employee-gifts"])
+  assert.equal(customerSignUpSchema.safeParse({ ...base, clientType: "new", purchaseFrequency: "daily", merchUses: ["events"] }).success, false)
+  assert.equal(customerSignUpSchema.safeParse({ ...base, clientType: "new", purchaseFrequency: "yearly", merchUses: ["<script>"] }).success, false)
+})
