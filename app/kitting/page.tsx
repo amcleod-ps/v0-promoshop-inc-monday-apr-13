@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Placeholder, VideoPlaceholder } from "@/components/landing/placeholder"
+import { Placeholder } from "@/components/landing/placeholder"
 
 // Linked from the GrowCo case study. Kept out of search results until the
 // placeholder sections are filled in.
@@ -63,7 +63,18 @@ export default function KittingPage() {
         <section aria-labelledby="onboarding-title" className="border-t border-white/10 py-16 lg:py-24">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
             <div className="lg:col-span-7 lg:order-2">
-              <VideoPlaceholder caption="New employee package video goes here." />
+              <div className="overflow-hidden rounded-2xl bg-black shadow-2xl">
+                <video
+                  className="aspect-video w-full object-contain"
+                  src="/case-studies/new-employee-kit.mp4"
+                  poster="/case-studies/new-employee-kit-poster.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-label="Video of a new employee kit: branded quarter-zip and polos, a YETI tumbler, a notebook and a backpack"
+                />
+              </div>
             </div>
             <div className="lg:col-span-5 lg:order-1">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#ef473f]">02 · New employee packages</p>

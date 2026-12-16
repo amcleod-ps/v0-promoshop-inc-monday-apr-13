@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Trash2, Plus, Minus, ArrowRight, ShoppingBag } from "lucide-react"
+import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, Gift, Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { SafeImage } from "@/components/safe-image"
@@ -162,6 +162,7 @@ export default function MyQuoteClient({
         `- ${item.productName} (SKU ${item.productSku}) — ${item.colour} / ${item.size} × ${item.quantity}`,
     )
     const message = [
+      projectInfo.kit === "yes" && "KIT REQUEST: Please quote these items packed together as kits.",
       projectInfo.eventName && `Event / Project: ${projectInfo.eventName}`,
       projectInfo.eventDate && `In-hands date: ${projectInfo.eventDate}`,
       projectInfo.budget && `Budget range: ${projectInfo.budget}`,
@@ -211,6 +212,7 @@ export default function MyQuoteClient({
 
       if (result.success) {
         clearItems()
+        setProjectInfo({ kit: "" })
         setSubmitted(true)
       } else {
         if (result.status === "review_required") {
@@ -504,6 +506,33 @@ export default function MyQuoteClient({
                     </div>
                   )}
 
+                  {/* Make this a kit: flags the whole quote for kitting
+                      (items packed together, ready to hand out or ship). */}
+                  {items.length > 0 && (
+                    <div className={`mb-6 flex flex-col gap-4 rounded-lg border p-5 sm:flex-row sm:items-center ${projectInfo.kit === "yes" ? "border-[#b8322c] bg-[#b8322c]/5" : "border-[#e5e5e5] bg-[#fafafa]"}`}>
+                      <Gift className="h-8 w-8 flex-none text-[#b8322c]" aria-hidden="true" />
+                      <div className="flex-1">
+                        <p className="font-montserrat font-bold text-[#1a1a1a]">
+                          {projectInfo.kit === "yes" ? "We'll quote this as a kit" : "Make this a kit"}
+                        </p>
+                        <p className="text-sm text-[#555] font-visby">
+                          {projectInfo.kit === "yes"
+                            ? "Your items will be packed together into ready-to-give kits, with packaging options in your quote."
+                            : "Have us pack these items together into branded kits, ready to hand out or ship."}{" "}
+                          <Link href="/kitting" className="text-[#b8322c] underline">See kitting examples</Link>
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        aria-pressed={projectInfo.kit === "yes"}
+                        onClick={() => setProjectInfo({ kit: projectInfo.kit === "yes" ? "" : "yes" })}
+                        className={`inline-flex items-center justify-center gap-2 rounded px-5 py-3 text-sm font-bold uppercase tracking-wider transition-colors ${projectInfo.kit === "yes" ? "border border-[#b8322c] bg-white text-[#b8322c] hover:bg-[#b8322c]/5" : "bg-[#b8322c] text-white hover:opacity-90"}`}
+                      >
+                        {projectInfo.kit === "yes" ? <><Check className="h-4 w-4" aria-hidden="true" /> Kit added</> : <><Gift className="h-4 w-4" aria-hidden="true" /> Make this a kit</>}
+                      </button>
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap gap-4">
                     {!showAddProduct && (
                       <button onClick={() => setShowAddProduct(true)} className="inline-flex items-center gap-2 border border-[#e5e5e5] text-[#1a1a1a] px-6 py-3 font-bold uppercase tracking-wider text-sm rounded hover:border-[#ef473f] transition-colors">
@@ -585,6 +614,7 @@ export default function MyQuoteClient({
                       <div key={currency} className="flex justify-between"><span className="text-[#6b6b6b]">Estimated product subtotal ({currency}):</span><span className="text-[#1a1a1a]">{formatPrice(total, currency)} {currency}</span></div>
                     ))
                   ) : null}
+                  {projectInfo.kit === "yes" && <div className="flex justify-between"><span className="text-[#6b6b6b]">Packaging:</span><span className="text-[#1a1a1a]">Packed as kits</span></div>}
                   <div className="flex justify-between"><span className="text-[#6b6b6b]">Contact:</span><span className="text-[#1a1a1a]">{contactInfo.firstName} {contactInfo.lastName}</span></div>
                   <div className="flex justify-between"><span className="text-[#6b6b6b]">Company:</span><span className="text-[#1a1a1a]">{contactInfo.company || "Not specified"}</span></div>
                 </div>

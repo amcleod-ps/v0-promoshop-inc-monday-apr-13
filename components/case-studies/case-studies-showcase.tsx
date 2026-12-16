@@ -134,6 +134,11 @@ function CaseStudySection({
                   <span className="block text-xl font-black tracking-tight text-white lg:text-2xl">{study.closer}</span>
                 </p>
               )}
+              {study.highlight && (
+                <p {...reveal(260 + study.body.length * 120)}>
+                  <span className="inline-block rounded-full bg-[#ef473f] px-5 py-2 text-sm font-black uppercase tracking-wider text-white">{study.highlight}</span>
+                </p>
+              )}
             </div>
           )}
 

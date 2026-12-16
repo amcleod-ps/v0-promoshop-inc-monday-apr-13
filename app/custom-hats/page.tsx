@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Placeholder } from "@/components/landing/placeholder"
-import { HatOrderForm } from "./hat-order-form"
+import { ProjectRequestForm, type ProjectQuestion } from "@/components/landing/project-request-form"
 
 // Linked from the custom-hat case study. Pricing figures are placeholders
 // until PromoShop supplies them, so the page stays out of search results.
@@ -11,6 +11,18 @@ export const metadata: Metadata = {
   description: "Tell us about your custom hats: style, quantity and the custom details you want. A PromoShop specialist will follow up with ideas and pricing.",
   robots: { index: false, follow: true },
 }
+
+const QUESTIONS: ProjectQuestion[] = [
+  { id: "style", kind: "single", label: "Which style are you thinking?", hint: "Pick the closest match. We can recommend one if you're unsure.", required: true,
+    options: ["Structured baseball cap", "Unstructured dad hat", "Trucker hat", "Flat-brim snapback", "Rope hat", "Not sure yet, recommend one"] },
+  { id: "quantity", kind: "single", label: "How many hats do you need?", required: true, columns: 3,
+    options: ["24 to 47", "48 to 143", "144 to 287", "288 or more", "Not sure yet"] },
+  { id: "details", kind: "multi", label: "Which custom details would you like?",
+    options: ["Custom front patch", "Side-panel embroidery", "Back embroidery", "Custom hang tag", "Custom inner seam tape", "Printed under-visor", "Custom packaging"] },
+  { id: "colours", kind: "text", label: "What hat colours do you have in mind?", placeholder: "For example: white with a navy brim" },
+  { id: "date", kind: "date", label: "When do you need them?" },
+  { id: "notes", kind: "textarea", label: "Anything else we should know?", hint: "You can send artwork once a specialist reaches out.", placeholder: "Logo details, the inside phrasing you have in mind, an event or deadline..." },
+]
 
 const PRICE_POINTS = [
   { qty: "24 to 47 hats", price: "From $XX.XX per hat" },
@@ -39,7 +51,7 @@ export default function CustomHatsPage() {
         <section className="border-t border-white/10">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-14 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-20">
             <div className="lg:col-span-7">
-              <HatOrderForm />
+              <ProjectRequestForm requestType="CUSTOM HAT ORDER REQUEST" questions={QUESTIONS} submitLabel="Send my hat request" thanksHeading="Thanks! Your hat request is in." />
             </div>
 
             <aside aria-labelledby="hat-pricing" className="lg:col-span-5">

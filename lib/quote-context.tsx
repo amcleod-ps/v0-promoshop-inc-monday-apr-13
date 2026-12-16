@@ -26,6 +26,9 @@ export interface QuoteProjectInfo {
   eventDate: string
   budget: string
   notes: string
+  /** "yes" when the customer asked for the items to be packed as a kit.
+   *  A string (not boolean) so the string-shape localStorage guard keeps it. */
+  kit: string
 }
 
 interface QuoteContextType {
@@ -55,6 +58,7 @@ const defaultProjectInfo: QuoteProjectInfo = {
   eventDate: "",
   budget: "",
   notes: "",
+  kit: "",
 }
 
 // Hard ceiling on a single line item's quantity — generous for promo

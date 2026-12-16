@@ -38,6 +38,8 @@ export interface CaseStudy {
   body?: string[]
   /** Bold closing line shown under `body`. */
   closer?: string
+  /** Short highlight shown as a pill under the closer, e.g. a minimum order. */
+  highlight?: string
   stats?: CaseStudyStat[]
   inside?: string[]
   /** Optional call-to-action button shown under the video. */
@@ -49,7 +51,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "holiday-kitting",
     client: "GrowCo",
     title: "Personal, Down to the Name.",
-    category: "Holiday Kitting",
+    category: "Kitting",
     accent: "#c9a227",
     images: [
       {
@@ -91,7 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "versailles",
     client: "Ovation TV · Versailles",
     title: "Versailles Media Mailer",
-    category: "Launch kit",
+    category: "Mailers",
     accent: "#8a1f24",
     images: [
       {
@@ -103,6 +105,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge: "Launch BBC's Versailles in the US with a pre-launch kit for media buyers.",
     idea: "A 3D mailer with the feel of the French royal court: a sublimated leather-and-wood keepsake box sealed with the King's crown.",
     inside: ["Saber USB with teaser trailer", "Leather journal", "Crown wax-seal stamp", "Wax sticks", "Wax-sealed flyers"],
+    cta: { label: "View all our mailer options", href: "/mailers" },
   },
   {
     slug: "maserati",
@@ -126,7 +129,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "custom-sneakers",
     client: "Custom Sneakers",
     title: "Your Brand. Their Kicks.",
-    category: "Custom Footwear",
+    category: "Custom Shoes",
     accent: "#1f4fbf",
     images: [
       {
@@ -140,12 +143,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       "We take retail favorites from Nike, Adidas, New Balance, Converse, Vans, Jordan and more, and make them completely yours. Custom colors, logos, artwork and details, built on shoes people already love.",
     ],
     closer: "Any brand. Any design. Let's build your pair.",
+    highlight: "Minimums as low as 1!",
+    cta: { label: "Start your custom shoe project", href: "/custom-shoes" },
   },
   {
     slug: "natgeo-sharkfest",
     client: "National Geographic",
     title: "Sharkfest ‘Finny’ Pack",
-    category: "Press mailer",
+    category: "Mailers",
     accent: "#e8b400",
     images: [
       {
@@ -157,6 +162,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge: "Make the annual SHARKFEST press mailer feel new again.",
     idea: "Fanny packs are back, so we made a shark-shaped ‘finny’ pack, loaded with press materials, a bamboo USB and fish-themed snacks.",
     stats: [{ value: "350", label: "writers, bloggers & critics" }],
+    cta: { label: "View all our mailer options", href: "/mailers" },
   },
   {
     slug: "mopar",
@@ -174,6 +180,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge: "Bring more customers into Mopar Canada dealerships for summer servicing.",
     idea: "“The experts for your vehicle. The tools for your summer.” Custom BBQ sets, plus a raffle for a limited-edition toolbox fridge.",
     result: "Mopar's biggest promotion of the year.",
+    cta: { label: "Start your custom creative project", href: "/custom-project" },
     stats: [
       { value: "1.5×", label: "the expected order" },
       { value: "150", label: "fridges raffled" },
