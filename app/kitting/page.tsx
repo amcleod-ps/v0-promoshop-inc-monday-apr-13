@@ -78,13 +78,13 @@ export default function KittingPage() {
             </div>
             <div className="lg:col-span-5 lg:order-1">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#ef473f]">02 · New employee packages</p>
-              <h2 id="onboarding-title" className="mt-3 text-3xl font-black tracking-tight lg:text-4xl">Welcome them in on day one.</h2>
-              <Placeholder className="mt-6">
-                <div className="space-y-4 font-visby text-base leading-relaxed text-[#ddd]">
-                  <p>Copy for new employee packages goes here: what comes in a typical welcome kit (for example apparel, drinkware, a notebook and a welcome note), how sizing and names are collected, and how kits ship to the office or straight to remote hires.</p>
-                  <p>Add a short closing line here, such as a project example or result.</p>
-                </div>
-              </Placeholder>
+              <h2 id="onboarding-title" className="mt-3 text-3xl font-black tracking-tight lg:text-4xl">Day One, Done Right.</h2>
+              <div className="mt-6 space-y-4 font-visby text-base leading-relaxed text-[#ddd] lg:text-lg">
+                <p>First impressions go both ways. The way you welcome a new hire tells them a lot about where they&apos;ve landed, and a thoughtful kit on day one says &ldquo;we&apos;re glad you&apos;re here&rdquo; before anyone says a word.</p>
+                <p>Our new employee kits start with products people actually want: premium apparel, everyday drinkware, quality notebooks and more. Each piece is branded with your logo, with embroidery on apparel, laser engraving on drinkware and debossing on journals, so everything looks retail, not promotional.</p>
+                <p>Then we bring it all together. Every kit is packed into a custom branded bag and finished with a personalized welcome tag, so each new team member gets something that feels like it was made just for them.</p>
+              </div>
+              <p className="mt-6 text-xl font-black tracking-tight text-white lg:text-2xl">Personalized welcome kits, ready for every new hire. Let&apos;s build yours.</p>
             </div>
           </div>
         </section>
