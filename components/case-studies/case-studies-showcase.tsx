@@ -251,7 +251,7 @@ export function CaseStudiesShowcase({ studies }: { studies: CaseStudy[] }) {
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#ccc] transition-colors hover:border-[#ef473f] hover:text-white"
               >
                 <span className="text-[#ef473f]">{String(i + 1).padStart(2, "0")}</span>
-                {s.client}
+                {s.navLabel ?? s.client}
               </a>
             </li>
           ))}
@@ -282,7 +282,7 @@ export function CaseStudiesShowcase({ studies }: { studies: CaseStudy[] }) {
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#ef473f]">
               {String(active + 1).padStart(2, "0")} / {String(studies.length).padStart(2, "0")}
             </p>
-            <p className="max-w-[9rem] truncate text-xs font-bold sm:max-w-[14rem]">{current?.client}</p>
+            <p className="max-w-[9rem] truncate text-xs font-bold sm:max-w-[14rem]">{current?.navLabel ?? current?.client}</p>
           </div>
           <div className="mr-1 hidden items-center gap-1.5 sm:flex" aria-hidden="true">
             {studies.map((s, i) => (

@@ -21,6 +21,9 @@ export interface CaseStudyStat {
 export interface CaseStudy {
   slug: string
   client: string
+  /** Short label for the jump-nav pills and the floating progress bar;
+   *  falls back to `client`. */
+  navLabel?: string
   title: string
   category: string
   /** Brand accent used for the section's glow and highlights. */
@@ -51,7 +54,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "holiday-kitting",
     client: "GrowCo",
     title: "Personal, Down to the Name.",
-    category: "Kitting",
+    navLabel: "Kitting",
+    category: "Holiday Kitting",
     accent: "#c9a227",
     images: [
       {
@@ -93,7 +97,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "versailles",
     client: "Ovation TV · Versailles",
     title: "Versailles Media Mailer",
-    category: "Mailers",
+    navLabel: "Mailers",
+    category: "Launch kit",
     accent: "#8a1f24",
     images: [
       {
@@ -111,6 +116,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "maserati",
     client: "Maserati",
     title: "Fully Custom Retail Apparel",
+    navLabel: "Custom Apparel",
     category: "Custom Apparel",
     accent: "#1f3a6e",
     images: [
@@ -129,7 +135,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "custom-sneakers",
     client: "Custom Sneakers",
     title: "Your Brand. Their Kicks.",
-    category: "Custom Shoes",
+    navLabel: "Custom Shoes",
+    category: "Custom Footwear",
     accent: "#1f4fbf",
     images: [
       {
@@ -150,7 +157,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "natgeo-sharkfest",
     client: "National Geographic",
     title: "Sharkfest ‘Finny’ Pack",
-    category: "Mailers",
+    navLabel: "Mailers",
+    category: "Press mailer",
     accent: "#e8b400",
     images: [
       {
