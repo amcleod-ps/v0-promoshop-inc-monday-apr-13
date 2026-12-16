@@ -27,3 +27,12 @@ export function VideoPlaceholder({ caption }: { caption: string }) {
     </Placeholder>
   )
 }
+
+/** An inline value still to be supplied (a price, a minimum). */
+export function PlaceholderValue({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded border border-dashed border-amber-400/80 bg-amber-400/10 px-1.5 py-0.5 font-bold text-amber-200" title="Placeholder: to be supplied">
+      {children}
+    </span>
+  )
+}
