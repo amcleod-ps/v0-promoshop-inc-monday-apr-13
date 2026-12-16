@@ -44,23 +44,6 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: "maserati",
-    client: "Maserati",
-    title: "Fully Custom Retail Apparel",
-    category: "Custom Apparel",
-    accent: "#1f3a6e",
-    images: [
-      {
-        src: "/case-studies/maserati-apparel-poster.jpg",
-        video: "/case-studies/maserati-apparel.mp4",
-        alt: "Video of the custom Maserati apparel line: tees, hoodies and quarter-zips with the trident logo",
-      },
-    ],
-    challenge: "Maserati's corporate dealer store needed apparel that matched the brand. It had to feel premium, not promotional.",
-    idea: "We built a fully custom clothing line from the ground up, with custom fits, fabrics and colourways. Every piece was finished with custom woven neck labels, printed care tags, branded hang tags and packaging. It's every detail you'd expect from a retail label, built for Maserati.",
-    stats: [{ value: "12", label: "custom apparel pieces" }],
-  },
-  {
     slug: "holiday-kitting",
     client: "GrowCo",
     title: "Personal, Down to the Name.",
@@ -81,6 +64,60 @@ export const CASE_STUDIES: CaseStudy[] = [
     closer: "Personalized gifts, packed and ready. Let's build your next kit.",
   },
   {
+    slug: "custom-hats",
+    client: "Custom Hats",
+    title: "Retail Look. Your Logo.",
+    category: "Custom Headwear",
+    accent: "#e2552b",
+    images: [
+      {
+        src: "/case-studies/custom-hats-poster.jpg",
+        video: "/case-studies/custom-hats.mp4",
+        alt: "Video of a fully custom cap: a custom front patch, side-panel embroidery and branded inner seam tape",
+      },
+    ],
+    body: [
+      "The best branded hats don't look like promo. They look like something you'd pick up at a pro shop or a premium retail store, because that's exactly the standard we design them to.",
+      "We take retail-inspired styles and customize every detail. A custom front patch replaces the stock logo. Embroidery on the side panel adds a second touch of your brand. A custom tag hangs from the snapback, and even the inside seam tape carries your own phrasing, a detail most people only discover once the hat is on their head.",
+      "Every angle, inside and out, built around your brand.",
+    ],
+    closer: "Fully custom hats, retail quality. Let's design yours.",
+  },
+  {
+    slug: "versailles",
+    client: "Ovation TV · Versailles",
+    title: "Versailles Media Mailer",
+    category: "Launch kit",
+    accent: "#8a1f24",
+    images: [
+      {
+        src: "/case-studies/versailles-poster.jpg",
+        video: "/case-studies/versailles.mp4",
+        alt: "Video of the Versailles keepsake box opening to reveal the sealed envelope, saber USB, journal and wax stamp",
+      },
+    ],
+    challenge: "Launch BBC's Versailles in the US with a pre-launch kit for media buyers.",
+    idea: "A 3D mailer with the feel of the French royal court: a sublimated leather-and-wood keepsake box sealed with the King's crown.",
+    inside: ["Saber USB with teaser trailer", "Leather journal", "Crown wax-seal stamp", "Wax sticks", "Wax-sealed flyers"],
+  },
+  {
+    slug: "maserati",
+    client: "Maserati",
+    title: "Fully Custom Retail Apparel",
+    category: "Custom Apparel",
+    accent: "#1f3a6e",
+    images: [
+      {
+        src: "/case-studies/maserati-apparel-poster.jpg",
+        video: "/case-studies/maserati-apparel.mp4",
+        alt: "Video of the custom Maserati apparel line: tees, hoodies and quarter-zips with the trident logo",
+      },
+    ],
+    challenge: "Maserati's corporate dealer store needed apparel that matched the brand. It had to feel premium, not promotional.",
+    idea: "We built a fully custom clothing line from the ground up, with custom fits, fabrics and colourways. Every piece was finished with custom woven neck labels, printed care tags, branded hang tags and packaging. It's every detail you'd expect from a retail label, built for Maserati.",
+    stats: [{ value: "12", label: "custom apparel pieces" }],
+  },
+  {
     slug: "custom-sneakers",
     client: "Custom Sneakers",
     title: "Your Brand. Their Kicks.",
@@ -98,6 +135,23 @@ export const CASE_STUDIES: CaseStudy[] = [
       "We take retail favorites from Nike, Adidas, New Balance, Converse, Vans, Jordan and more, and make them completely yours. Custom colors, logos, artwork and details, built on shoes people already love.",
     ],
     closer: "Any brand. Any design. Let's build your pair.",
+  },
+  {
+    slug: "natgeo-sharkfest",
+    client: "National Geographic",
+    title: "Sharkfest ‘Finny’ Pack",
+    category: "Press mailer",
+    accent: "#e8b400",
+    images: [
+      {
+        src: "/case-studies/natgeo-sharkfest-poster.jpg",
+        video: "/case-studies/natgeo-sharkfest.mp4",
+        alt: "Video of the Sharkfest press box opening to reveal the shark finny pack, Shark book and fish snacks",
+      },
+    ],
+    challenge: "Make the annual SHARKFEST press mailer feel new again.",
+    idea: "Fanny packs are back, so we made a shark-shaped ‘finny’ pack, loaded with press materials, a bamboo USB and fish-themed snacks.",
+    stats: [{ value: "350", label: "writers, bloggers & critics" }],
   },
   {
     slug: "mopar",
@@ -120,59 +174,5 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "150", label: "fridges raffled" },
       { value: "300+", label: "sold individually" },
     ],
-  },
-  {
-    slug: "versailles",
-    client: "Ovation TV · Versailles",
-    title: "Versailles Media Mailer",
-    category: "Launch kit",
-    accent: "#8a1f24",
-    images: [
-      {
-        src: "/case-studies/versailles-poster.jpg",
-        video: "/case-studies/versailles.mp4",
-        alt: "Video of the Versailles keepsake box opening to reveal the sealed envelope, saber USB, journal and wax stamp",
-      },
-    ],
-    challenge: "Launch BBC's Versailles in the US with a pre-launch kit for media buyers.",
-    idea: "A 3D mailer with the feel of the French royal court: a sublimated leather-and-wood keepsake box sealed with the King's crown.",
-    inside: ["Saber USB with teaser trailer", "Leather journal", "Crown wax-seal stamp", "Wax sticks", "Wax-sealed flyers"],
-  },
-  {
-    slug: "perrier",
-    client: "Perrier",
-    title: "Modern Art Tray, Coasters & Drinkware",
-    category: "Customer gift",
-    accent: "#0f8a3c",
-    images: [
-      {
-        src: "/case-studies/perrier-poster.jpg",
-        video: "/case-studies/perrier.mp4",
-        alt: "Video of the Perrier street-art acrylic tray, etched glasses and matching coasters",
-      },
-    ],
-    challenge: "Celebrate Perrier's limited-edition street-art packaging with a gift for top customers.",
-    idea: "Working with a Nestlé agency, a clean, colourful acrylic tray, matching coasters and four etched glasses.",
-    stats: [
-      { value: "3", label: "street artists" },
-      { value: "9", label: "unique designs" },
-    ],
-  },
-  {
-    slug: "natgeo-sharkfest",
-    client: "National Geographic",
-    title: "Sharkfest ‘Finny’ Pack",
-    category: "Press mailer",
-    accent: "#e8b400",
-    images: [
-      {
-        src: "/case-studies/natgeo-sharkfest-poster.jpg",
-        video: "/case-studies/natgeo-sharkfest.mp4",
-        alt: "Video of the Sharkfest press box opening to reveal the shark finny pack, Shark book and fish snacks",
-      },
-    ],
-    challenge: "Make the annual SHARKFEST press mailer feel new again.",
-    idea: "Fanny packs are back, so we made a shark-shaped ‘finny’ pack, loaded with press materials, a bamboo USB and fish-themed snacks.",
-    stats: [{ value: "350", label: "writers, bloggers & critics" }],
   },
 ]
