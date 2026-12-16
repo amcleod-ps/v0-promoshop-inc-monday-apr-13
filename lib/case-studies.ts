@@ -73,6 +73,28 @@ export const CASE_STUDIES: CaseStudy[] = [
     cta: { label: "View all of our kitting options", href: "/kitting" },
   },
   {
+    slug: "custom-journals",
+    client: "Custom Journals",
+    navLabel: "Custom Journals",
+    title: "More Than a Notebook.",
+    category: "Custom Journals",
+    accent: "#8c9aa8",
+    images: [
+      {
+        src: "/case-studies/custom-journals-poster.jpg",
+        video: "/case-studies/custom-journals.mp4",
+        alt: "Video of a custom Wagoneer journal: a blind-embossed soft-touch cover, full-colour photo pages and a logo on every lined page",
+      },
+    ],
+    body: [
+      "A journal gets opened every day, carried into every meeting, and kept long after the event is over. That makes it one of the most personal places your brand can live.",
+      "Our custom journals are built from the cover in. The soft-touch cover is blind embossed with your logo, a tone-on-tone detail that feels premium the moment it's in hand. Inside, the first pages become a showcase, with full-colour custom photography that tells your brand's story before a single word is written. And every lined page carries a subtle brand mark at the bottom, so your logo stays present on every page without getting in the way.",
+      "Every page, every detail, made yours.",
+    ],
+    closer: "Custom journals, designed from cover to last page. Let's build yours.",
+    cta: { label: "Start your custom journal now", href: "/custom-journals" },
+  },
+  {
     slug: "custom-hats",
     client: "Custom Hats",
     title: "Retail Look. Your Logo.",
