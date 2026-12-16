@@ -40,6 +40,8 @@ export interface CaseStudy {
   closer?: string
   stats?: CaseStudyStat[]
   inside?: string[]
+  /** Optional call-to-action button shown under the video. */
+  cta?: { label: string; href: string }
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -62,6 +64,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "We handled it all, from personalizing every item to matching, packing and tagging each kit by name, so the team didn't have to lift a finger.",
     ],
     closer: "Personalized gifts, packed and ready. Let's build your next kit.",
+    cta: { label: "View all of our kitting options", href: "/kitting" },
   },
   {
     slug: "custom-hats",
@@ -82,6 +85,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Every angle, inside and out, built around your brand.",
     ],
     closer: "Fully custom hats, retail quality. Let's design yours.",
+    cta: { label: "Start your custom hat order", href: "/custom-hats" },
   },
   {
     slug: "versailles",
@@ -116,6 +120,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge: "Maserati's corporate dealer store needed apparel that matched the brand. It had to feel premium, not promotional.",
     idea: "We built a fully custom clothing line from the ground up, with custom fits, fabrics and colourways. Every piece was finished with custom woven neck labels, printed care tags, branded hang tags and packaging. It's every detail you'd expect from a retail label, built for Maserati.",
     stats: [{ value: "12", label: "custom apparel pieces" }],
+    cta: { label: "Explore our custom apparel options", href: "/custom-apparel" },
   },
   {
     slug: "custom-sneakers",

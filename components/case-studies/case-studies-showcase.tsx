@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react"
 import type { CaseStudy } from "@/lib/case-studies"
 import { TiltStage } from "@/components/case-studies/tilt-stage"
 import { ModelSpinner } from "@/components/case-studies/model-spinner"
@@ -91,6 +92,19 @@ function CaseStudySection({
               }
             />
           </div>
+          {study.cta && (
+            <div {...reveal(160)}>
+              <div className="flex justify-center">
+              <Link
+                href={study.cta.href}
+                className="group mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#ef473f] px-7 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#d93d35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111]"
+              >
+                {study.cta.label}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>

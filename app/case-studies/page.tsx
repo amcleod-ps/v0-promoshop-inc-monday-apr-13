@@ -9,7 +9,7 @@ import { CASE_STUDIES } from "@/lib/case-studies"
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "How PromoShop brings brands to life: custom apparel, contest prizes, launch kits and press mailers for Maserati, Pabst Blue Ribbon, Mopar, Perrier, National Geographic and more.",
+    "How PromoShop brings brands to life: holiday kitting, custom hats, custom sneakers, retail apparel, launch kits and press mailers for brands like Maserati, Mopar and National Geographic.",
 }
 
 export default function CaseStudiesPage() {
