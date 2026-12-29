@@ -21,7 +21,7 @@ const navigation = [
   { name: "Brands", href: "/brands" },
   { name: "About", href: "/about" },
   { name: "Collections", href: "/collections" },
-  { name: "Case Studies", href: "/case-studies" },
+  { name: "Go Custom", href: "/case-studies" },
 ]
 
 // Module-level (not defined inside Header's render) so React keeps a stable
@@ -82,18 +82,23 @@ export function Header() {
   const quoteCta = useSiteText("header.cta", textFallback("header.cta"))
   // Admin-chosen logo size (Images tab → Site logo → Display size). w-auto
   // keeps the 3:2 ratio; the nav row grows to the taller logo, so scaling up
-  // reflows rather than overlapping.
+  // reflows rather than overlapping. Sizes are kept compact so the sticky
+  // header leaves most of the screen to the page; once the visitor scrolls
+  // the logo steps down one more notch.
   const logoSize = normalizeImageSize(useSiteContentMap()[imageSizeKey("site.logo")]?.value)
-  const logoClass = pickBySize(logoSize, {
-    sm: "h-14 lg:h-20 w-auto",
-    md: "h-16 lg:h-24 w-auto",
-    lg: "h-20 lg:h-32 w-auto",
-  })
+  const logoClass = pickBySize(logoSize, scrolled
+    ? { sm: "h-11 lg:h-12 w-auto", md: "h-12 lg:h-14 w-auto", lg: "h-14 lg:h-16 w-auto" }
+    : { sm: "h-12 lg:h-16 w-auto", md: "h-14 lg:h-20 w-auto", lg: "h-16 lg:h-24 w-auto" },
+  )
 
   useEffect(() => {
+    // Hysteresis: shrinking the logo shortens the page a little, so a
+    // single threshold could flip back and forth right at the boundary.
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      const y = window.scrollY
+      setScrolled((prev) => (prev ? y > 40 : y > 120))
     }
+    handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
@@ -119,10 +124,12 @@ export function Header() {
   }, [mobileMenuOpen])
 
   return (
-    <header className={`bg-white ${scrolled ? "shadow-md" : ""} sticky top-0 z-50 transition-all duration-300`}>
+    // -top-8 (the utility bar's fixed h-8): the dark phone/sign-in strip
+    // scrolls away with the page and only the nav row stays pinned.
+    <header className={`bg-white ${scrolled ? "shadow-md" : ""} sticky -top-8 z-50 transition-shadow duration-300`}>
       {/* Top utility bar */}
       <div className="bg-[#373a36] text-white">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-8 xl:px-10 flex items-center justify-between py-2">
+        <div className="mx-auto max-w-[1600px] h-8 px-6 lg:px-8 xl:px-10 flex items-center justify-between">
           <a
             href={config.primaryContact.phoneHref}
             className="flex items-center gap-1.5 text-xs font-visby"
@@ -167,7 +174,7 @@ export function Header() {
           across the middle. Below xl (1024-1279px) the menu drops to its own
           centred row so it never has to squeeze; from xl it sits in line.
           "Start my quote" is not repeated in the menu: the red CTA is it. */}
-      <nav className="mx-auto max-w-[1600px] flex flex-wrap items-center justify-between gap-x-6 px-6 py-1 lg:py-3 lg:px-8 xl:px-10 border-b border-[#e5e5e5]">
+      <nav className="mx-auto max-w-[1600px] flex flex-wrap items-center justify-between gap-x-6 px-6 py-0.5 lg:py-1 lg:px-8 xl:px-10 border-b border-[#e5e5e5]">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 order-1">
           {/* Declared dimensions must match the real 3:2 file ratio or the
@@ -178,13 +185,13 @@ export function Header() {
             alt={HOME_CONTENT.hero.logoAlt}
             width={165}
             height={110}
-            className={logoClass}
+            className={`${logoClass} transition-[height] duration-300`}
             priority
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 items-center justify-center gap-x-8 xl:gap-x-6 2xl:gap-x-10 mt-2 pt-2 border-t border-[#eee] xl:mt-0 xl:pt-0 xl:border-0">
+        <div className="hidden lg:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 items-center justify-center gap-x-8 xl:gap-x-6 2xl:gap-x-10 mt-1 border-t border-[#eee] xl:mt-0 xl:border-0">
           {navItems.map((item) => {
             const isActive = pathname === item.href
             return (
@@ -192,7 +199,7 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`whitespace-nowrap text-xs 2xl:text-[13px] font-bold uppercase tracking-wider px-1 py-2 transition-colors ${
+                className={`whitespace-nowrap text-xs 2xl:text-[13px] font-bold uppercase tracking-wider px-1 py-1.5 xl:py-2 transition-colors ${
                   isActive
                     ? "text-[#b8322c] underline decoration-2 underline-offset-8"
                     : "text-[#373a36] hover:text-[#b8322c]"

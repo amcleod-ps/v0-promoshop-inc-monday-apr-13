@@ -101,7 +101,7 @@ export function ProjectRequestForm({
       <div role="status" className="rounded-2xl border border-white/15 bg-white/[0.04] p-8 text-center">
         <h2 className="text-2xl font-black">{thanksHeading}</h2>
         <p className="mt-3 font-visby text-[#ddd]">A PromoShop specialist will be in touch with ideas and pricing.</p>
-        <Link href="/case-studies" className="mt-6 inline-block text-sm font-bold uppercase tracking-wider text-[#ef473f] underline underline-offset-4">Back to case studies</Link>
+        <Link href="/case-studies" className="mt-6 inline-block text-sm font-bold uppercase tracking-wider text-[#ef473f] underline underline-offset-4">Back to Go Custom</Link>
       </div>
     )
   }

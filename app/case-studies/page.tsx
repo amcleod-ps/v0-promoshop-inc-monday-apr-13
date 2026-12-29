@@ -7,7 +7,7 @@ import { CaseStudiesShowcase } from "@/components/case-studies/case-studies-show
 import { CASE_STUDIES } from "@/lib/case-studies"
 
 export const metadata: Metadata = {
-  title: "Case Studies",
+  title: "Go Custom",
   description:
     "How PromoShop brings brands to life: holiday kitting, custom hats, custom sneakers, retail apparel, launch kits and press mailers for brands like Maserati, Mopar and National Geographic.",
 }
@@ -22,11 +22,12 @@ export default function CaseStudiesPage() {
           <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ef473f]" aria-hidden="true" />
           <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-10 pb-8 lg:pt-16 lg:pb-10">
             <p className="text-xs font-bold tracking-[0.25em] text-[#ef473f] uppercase mb-4">Our Work</p>
-            <h1 className="font-montserrat font-black text-5xl sm:text-6xl lg:text-8xl tracking-tight leading-[0.95] max-w-5xl">
-              Not your average swag.
+            <h1 className="font-montserrat font-black uppercase text-5xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tight leading-[0.95] max-w-6xl">
+              Go custom.
+              <span className="block text-[#ef473f]">Go outside the box.</span>
             </h1>
-            <p className="mt-5 font-montserrat font-normal text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#cfcfcf] max-w-4xl">
-              We go above and beyond, every single project.
+            <p className="mt-6 font-montserrat font-normal text-xl sm:text-2xl lg:text-3xl tracking-tight text-[#cfcfcf] max-w-5xl text-balance">
+              Not your average swag. We go above and beyond, every single project.
             </p>
           </div>
         </section>
