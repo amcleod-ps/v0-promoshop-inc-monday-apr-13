@@ -23,7 +23,7 @@ export function BrandHero({ brand }: Props) {
     useSiteText(imageFitKey(lifestyleId), "cover"),
   )
   const mobileImagePosition = lifestyleFit === "cover"
-    ? ({ yeti: "object-[75%_center]", patagonia: "object-[25%_center]", "peter-millar": "object-[75%_center]", "original-penguin": "object-[40%_center]", roots73: "object-[70%_center]", footjoy: "object-[30%_center]" }[brand.slug] ?? "object-center")
+    ? ({ yeti: "object-[75%_center]", patagonia: "object-[25%_center]", "peter-millar": "object-[75%_center]", "original-penguin": "object-[40%_center]", roots73: "object-[70%_center]", footjoy: "object-[30%_center]", adidas: "object-[35%_center]" }[brand.slug] ?? "object-center")
     : "object-center"
 
   return (

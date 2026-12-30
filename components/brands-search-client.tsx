@@ -11,6 +11,7 @@ import { useSiteText } from "@/components/site-content-provider"
 import { imageFitClass, imageFitKey, normalizeImageFit } from "@/lib/image-fit"
 import { MapleLeaf } from "@/components/maple-leaf"
 import { STAGED_BRAND_LIFESTYLE } from "@/lib/seed-data/canadian-additions"
+import { useLocale } from "@/lib/locale-context"
 
 interface Brand {
   id: string
@@ -81,6 +82,7 @@ function BrandCardMedia({ brand }: { brand: Brand }) {
 
 export function BrandsSearchClient({ brands }: BrandsSearchClientProps) {
   const [searchTerm, setSearchTerm] = useState("")
+  const { locale } = useLocale()
 
   const filteredBrands = useMemo(() => {
     if (!searchTerm.trim()) return brands
@@ -93,8 +95,9 @@ export function BrandsSearchClient({ brands }: BrandsSearchClientProps) {
     )
   }, [brands, searchTerm])
 
-  // Two titled groups: Canadian-sourced brands first, then US-sourced. Within
-  // each, featured brands keep their place at the front.
+  // Two titled groups. The Canadian site lists Canadian-sourced brands first,
+  // the US site lists US-sourced brands first. Within each, featured brands
+  // keep their place at the front.
   const byFeatured = (list: Brand[]) => [...list.filter((b) => b.featured), ...list.filter((b) => !b.featured)]
   const canadianBrands = useMemo(
     () => byFeatured(filteredBrands.filter((b) => b.canadianSourced)),
@@ -104,10 +107,10 @@ export function BrandsSearchClient({ brands }: BrandsSearchClientProps) {
     () => byFeatured(filteredBrands.filter((b) => !b.canadianSourced)),
     [filteredBrands],
   )
-  const groups = [
-    { id: "canadian-sourced-brands", title: "Canadian Sourced Brands", leaf: true, brands: canadianBrands },
-    { id: "us-sourced-brands", title: "US Sourced Brands", leaf: false, brands: usBrands },
-  ].filter((group) => group.brands.length > 0)
+  const canadianGroup = { id: "canadian-sourced-brands", title: "Canadian Sourced Brands", leaf: true, brands: canadianBrands }
+  const usGroup = { id: "us-sourced-brands", title: "US Sourced Brands", leaf: false, brands: usBrands }
+  const groups = (locale === "USA" ? [usGroup, canadianGroup] : [canadianGroup, usGroup])
+    .filter((group) => group.brands.length > 0)
 
   return (
     <>

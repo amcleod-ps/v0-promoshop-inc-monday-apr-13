@@ -37,6 +37,8 @@ export const STAGED_BRAND_LIFESTYLE: Readonly<Record<string, string>> = {
   "original-penguin": "/brands/original-penguin-lifestyle.webp",
   roots73: "/brands/roots73-lifestyle.webp",
   footjoy: "/brands/footjoy-lifestyle.webp",
+  levelwear: "/brands/levelwear-lifestyle.webp",
+  adidas: "/brands/adidas-lifestyle.webp",
 }
 
 export const STAGED_PRODUCTS: Product[] = [
