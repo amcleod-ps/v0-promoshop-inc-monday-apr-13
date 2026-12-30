@@ -16,15 +16,17 @@ export interface StagedBrand {
   name: string
   description: string
   categories: string[]
+  /** Black-on-transparent 1200x600 logo, matching the seeded brand logos. */
+  logo: string
 }
 
 export const STAGED_BRANDS: StagedBrand[] = [
-  { slug: "the-north-face", name: "The North Face", description: "Iconic outdoor apparel built for exploration, with technical fabrics and performance details trusted around the world.", categories: ["Outerwear"] },
-  { slug: "original-penguin", name: "Original Penguin", description: "Retro-inspired menswear with a playful edge, finished with the signature Pete the penguin logo.", categories: ["Tops"] },
-  { slug: "roots73", name: "Roots73", description: "Canadian heritage comfort: cozy fleece and everyday layers with classic, outdoorsy Roots style.", categories: ["Fleece"] },
-  { slug: "footjoy", name: "FootJoy", description: "Performance golf apparel with ProDry moisture control, stretch and a clean, tailored fit.", categories: ["Golf Apparel"] },
-  { slug: "levelwear", name: "Levelwear", description: "Canadian-designed performance apparel and headwear: modern golf polos, midlayers, hoodies and caps built for comfort on and off the course.", categories: ["Golf Apparel"] },
-  { slug: "adidas", name: "adidas", description: "Iconic performance sportswear: lightweight, recycled-fabric polos and quarter-zips finished with the signature 3-Stripes.", categories: ["Performance Apparel"] },
+  { slug: "the-north-face", name: "The North Face", description: "Iconic outdoor apparel built for exploration, with technical fabrics and performance details trusted around the world.", categories: ["Outerwear"], logo: "/brands/logos/the-north-face.png" },
+  { slug: "original-penguin", name: "Original Penguin", description: "Retro-inspired menswear with a playful edge, finished with the signature Pete the penguin logo.", categories: ["Tops"], logo: "/brands/logos/original-penguin.png" },
+  { slug: "roots73", name: "Roots73", description: "Canadian heritage comfort: cozy fleece and everyday layers with classic, outdoorsy Roots style.", categories: ["Fleece"], logo: "/brands/logos/roots73.png" },
+  { slug: "footjoy", name: "FootJoy", description: "Performance golf apparel with ProDry moisture control, stretch and a clean, tailored fit.", categories: ["Golf Apparel"], logo: "/brands/logos/footjoy.png" },
+  { slug: "levelwear", name: "Levelwear", description: "Canadian-designed performance apparel and headwear: modern golf polos, midlayers, hoodies and caps built for comfort on and off the course.", categories: ["Golf Apparel"], logo: "/brands/logos/levelwear.png" },
+  { slug: "adidas", name: "adidas", description: "Iconic performance sportswear: lightweight, recycled-fabric polos and quarter-zips finished with the signature 3-Stripes.", categories: ["Performance Apparel"], logo: "/brands/logos/adidas.png" },
 ]
 
 /**

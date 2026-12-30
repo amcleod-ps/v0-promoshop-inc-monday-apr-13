@@ -102,7 +102,7 @@ function stagedBrandRow(b: StagedBrand, sortOrder: number): SupabaseBrand {
     id: `staged-${b.slug}`,
     name: b.name,
     slug: b.slug,
-    logo_url: null,
+    logo_url: b.logo,
     website_url: null,
     description: b.description,
     categories: b.categories,
