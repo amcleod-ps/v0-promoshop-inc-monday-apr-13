@@ -126,9 +126,12 @@ export function Header() {
   return (
     // -top-8 (the utility bar's fixed h-8): the dark phone/sign-in strip
     // scrolls away with the page and only the nav row stays pinned.
-    <header className={`bg-white ${scrolled ? "shadow-md" : ""} sticky -top-8 z-50 transition-shadow duration-300`}>
+    // The header itself is transparent and click-through; only the utility
+    // strip and the floating glass pill paint and take clicks, so page
+    // content shows (blurred) through and around the pill as it scrolls by.
+    <header className="pointer-events-none sticky -top-8 z-50">
       {/* Top utility bar */}
-      <div className="bg-[#373a36] text-white">
+      <div className="pointer-events-auto bg-[#373a36] text-white">
         <div className="mx-auto max-w-[1600px] h-8 px-6 lg:px-8 xl:px-10 flex items-center justify-between">
           <a
             href={config.primaryContact.phoneHref}
@@ -167,14 +170,21 @@ export function Header() {
           </div>
         </div>
       </div>
-      {accountError && <p role="alert" className="px-6 py-3 bg-red-50 text-[#b8322c]">{accountError}</p>}
+      {accountError && <p role="alert" className="pointer-events-auto px-6 py-3 bg-red-50 text-[#b8322c]">{accountError}</p>}
 
       {/* Main nav */}
       {/* Logo hard left, quote CTA + region toggle hard right, menu spread
           across the middle. Below xl (1024-1279px) the menu drops to its own
           centred row so it never has to squeeze; from xl it sits in line.
           "Start my quote" is not repeated in the menu: the red CTA is it. */}
-      <nav className="mx-auto max-w-[1600px] flex flex-wrap items-center justify-between gap-x-6 px-6 py-0.5 lg:py-1 lg:px-8 xl:px-10 border-b border-[#e5e5e5]">
+      {/* Floating glass pill: translucent white with a backdrop blur, a
+          hairline highlight border and a soft shadow that deepens once the
+          page scrolls. Below xl the menu wraps to a second row, so the pill
+          relaxes to a rounded card there and becomes a full pill from xl. */}
+      <div className="px-3 pt-2 sm:px-4 lg:pt-3">
+      <nav className={`pointer-events-auto mx-auto max-w-[1560px] flex flex-wrap items-center justify-between gap-x-6 rounded-[1.75rem] xl:rounded-full border border-white/70 bg-white/80 backdrop-blur-xl backdrop-saturate-150 pl-4 pr-3 py-0.5 lg:pl-6 lg:pr-3 lg:py-1 ring-1 ring-black/5 transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25)]" : "shadow-[0_4px_20px_-8px_rgba(0,0,0,0.15)]"
+      }`}>
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 order-1">
           {/* Declared dimensions must match the real 3:2 file ratio or the
@@ -191,7 +201,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 items-center justify-center gap-x-8 xl:gap-x-6 2xl:gap-x-10 mt-1 border-t border-[#eee] xl:mt-0 xl:border-0">
+        <div className="hidden lg:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 items-center justify-center gap-x-8 xl:gap-x-6 2xl:gap-x-10 mt-0.5 border-t border-black/5 xl:mt-0 xl:border-0">
           {navItems.map((item) => {
             const isActive = pathname === item.href
             return (
@@ -240,10 +250,11 @@ export function Header() {
           )}
         </button>
       </nav>
+      </div>
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-120px)] overflow-y-auto lg:hidden bg-white border-t border-[#e5e5e5]">
+        <div id="mobile-menu" className="pointer-events-auto mx-3 mt-2 sm:mx-4 max-h-[calc(100dvh-110px)] overflow-y-auto lg:hidden rounded-3xl border border-white/60 bg-white/85 backdrop-blur-xl ring-1 ring-black/5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25)]">
           <div className="space-y-1 px-6 py-4">
             {navItems.map((item) => {
               const isActive = pathname === item.href
